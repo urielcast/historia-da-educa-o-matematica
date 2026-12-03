@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-studio="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>História da Educação Matemática — Portfólio Interativo (CC BY 4.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --studio-bg: #141923;
+      --studio-bar: rgba(18, 24, 36, 0.94);
+      --studio-border: rgba(255, 255, 255, 0.12);
+      --studio-text: #e2e8f0;
+      --studio-muted: #94a3b8;
+
+      --page-bg: #ffffff;
+      --page-soft: #f8f6f2;
+      --page-tint: #eef3f8;
+      --ink: #17212f;
+      --ink-muted: #526075;
+      --line: #e2ddd3;
+
+      --navy: #0f2942;
+      --navy-2: #1c446b;
+      --gold: #c87d1a;
+      --gold-soft: #fef3c7;
+      --teal: #0d6e6e;
+      --teal-soft: #d1fae5;
+      --rose: #9f1239;
+      --rose-soft: #ffe4e6;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Montserrat', 'Inter', sans-serif;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --zoom: 1;
+    }
+
+    [data-studio="light"] {
+      --studio-bg: #e7e3da;
+      --studio-bar: rgba(255, 255, 255, 0.96);
+      --studio-border: rgba(15, 41, 66, 0.14);
+      --studio-text: #17212f;
+      --studio-muted: #526075;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 50% 18%, rgba(28, 68, 107, 0.28), transparent 60%), var(--studio-bg);
+      color: var(--studio-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background 0.25s ease;
+    }
+
+    a { color: var(--navy-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Flipbook Top Header */
+    .flip-header {
+      height: 50px;
+      background: var(--studio-bar);
+      border-bottom: 1px solid var(--studio-border);
+      padding: 0 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+    }
+
+    .flip-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .flip-logo {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--gold), #e09f3e);
+      color: #0f2942;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .header-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      padding: 2px 0;
+    }
+    .h-pill {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--studio-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.28rem 0.58rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .h-pill:hover { color: var(--studio-text); background: rgba(255,255,255,0.08); }
+    [data-studio="light"] .h-pill:hover { background: rgba(15,41,66,0.08); }
+    .h-pill.active {
+      background: var(--gold);
+      color: #0f2942;
+      font-weight: 700;
+    }
+
+    .cc-mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--studio-border);
+      color: var(--studio-text);
+      cursor: pointer;
+      background: transparent;
+      white-space: nowrap;
+    }
+    .cc-mini-badge:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Flipbook Stage */
+    .flip-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem 3.8rem 5.1rem;
+      position: relative;
+      perspective: 1800px;
+    }
+
+    /* Side floating flip arrows (FlipHTML5 signature) */
+    .side-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      width: 44px;
+      height: 68px;
+      border-radius: 10px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-bar);
+      color: var(--studio-text);
+      font-size: 1.7rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    }
+    .side-arrow:hover:not(:disabled) { background: var(--gold); color: #0f2942; border-color: var(--gold); }
+    .side-arrow:disabled { opacity: 0.22; cursor: not-allowed; }
+    .side-arrow.left { left: 14px; }
+    .side-arrow.right { right: 14px; }
+
+    /* Book Spread Container */
+    .book-wrapper {
+      width: 100%;
+      max-width: 1140px;
+      transform: scale(var(--zoom));
+      transform-origin: top center;
+      transition: transform 0.2s ease;
+    }
+
+    .book-sheet {
+      display: none;
+      background: var(--page-bg);
+      color: var(--ink);
+      border-radius: 8px;
+      min-height: 640px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(15, 41, 66, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book-sheet.active {
+      display: flex;
+      animation: pageFlipIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .book-sheet.flip-prev {
+      animation: pageFlipPrev 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pageFlipIn {
+      0% { opacity: 0.35; transform: rotateY(-12deg) translateX(22px); }
+      100% { opacity: 1; transform: rotateY(0deg) translateX(0); }
+    }
+    @keyframes pageFlipPrev {
+      0% { opacity: 0.35; transform: rotateY(12deg) translateX(-22px); }
+      100% { opacity: 1; transform: rotateY(0deg) translateX(0); }
+    }
+
+    /* Subtle magazine spine fold */
+    .book-sheet::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(15, 41, 66, 0.045) 48%, rgba(15, 41, 66, 0.08) 50%, rgba(15, 41, 66, 0.03) 54%, transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .book-sheet.no-spine::after { display: none; }
+
+    /* Portfolio Editorial Split Layout (Left Accent Rail + Right Content) */
+    .sheet-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+    .sheet-layout.full {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .left-rail {
+      background: linear-gradient(165deg, var(--navy) 0%, #15385b 65%, #0f2f46 100%);
+      color: #f8fafc;
+      padding: 2rem 1.55rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .left-rail.teal-rail {
+      background: linear-gradient(165deg, #0b4f52 0%, #0d6e6e 70%, #0f2942 100%);
+    }
+    .left-rail.gold-rail {
+      background: linear-gradient(165deg, #7c2d12 0%, #9a3412 55%, #1e293b 100%);
+    }
+
+    .rail-num {
+      font-family: var(--font-display);
+      font-size: 4.2rem;
+      font-weight: 800;
+      line-height: 0.95;
+      color: rgba(255, 255, 255, 0.14);
+      margin-bottom: 0.35rem;
+      user-select: none;
+    }
+    .rail-kicker {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #fbbf24;
+      margin-bottom: 0.55rem;
+    }
+    .rail-title {
+      font-family: var(--font-serif);
+      font-size: 1.52rem;
+      line-height: 1.18;
+      color: #ffffff;
+      margin-bottom: 0.75rem;
+    }
+    .rail-summary {
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+    }
+    .rail-accent-line {
+      width: 44px;
+      height: 3px;
+      background: #fbbf24;
+      margin: 1rem 0;
+      border-radius: 2px;
+    }
+    .rail-foot {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,0.14);
+      padding-top: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .right-pane {
+      padding: 1.85rem 2.1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--page-bg);
+    }
+
+    /* Full-page cover */
+    .portfolio-cover {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      flex: 1;
+      min-height: 545px;
+    }
+    .cover-left {
+      background: linear-gradient(145deg, #0d233a 0%, #163b5e 55%, #0d5c5c 100%);
+      color: #ffffff;
+      padding: 2.6rem 2.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .cover-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 0.8rem;
+    }
+    .cover-left h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.1vw, 2.7rem);
+      line-height: 1.12;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+    .cover-left p {
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: #dbeafe;
+      max-width: 52ch;
+    }
+    .cover-author-box {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+    .cover-author-box strong { color: #fbbf24; display: block; font-size: 0.92rem; }
+
+    .cover-right {
+      background: var(--page-soft);
+      padding: 2.2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 4px solid var(--gold);
+    }
+    .toc-preview-title {
+      font-family: var(--font-display);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+    }
+    .toc-preview-list {
+      display: grid;
+      gap: 0.45rem;
+    }
+    .toc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.46rem 0.7rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font-size: 0.81rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .toc-row:hover { border-color: var(--gold); transform: translateX(3px); }
+    .toc-row span:first-child { font-weight: 600; }
+    .toc-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+
+    /* Editorial components inside pages */
+    .page-h2 {
+      font-family: var(--font-serif);
+      font-size: 1.48rem;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+      line-height: 1.2;
+    }
+    .page-lead {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+
+    .p-card {
+      background: var(--page-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.85rem 0.95rem;
+    }
+    .p-card.highlight {
+      background: var(--page-tint);
+      border-color: var(--navy-2);
+    }
+    .p-card h3 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.38rem;
+    }
+    .p-card p, .p-card li { font-size: 0.82rem; line-height: 1.48; color: var(--ink); }
+    .p-card ul, .p-card ol { padding-left: 1.05rem; margin-top: 0.3rem; }
+    .p-card li { margin-bottom: 0.25rem; }
+
+    .callout {
+      border-left: 4px solid var(--gold);
+      background: var(--gold-soft);
+      padding: 0.75rem 0.95rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.83rem;
+      line-height: 1.48;
+      margin-top: 0.85rem;
+      color: #451a03;
+    }
+    .callout.teal {
+      border-left-color: var(--teal);
+      background: var(--teal-soft);
+      color: #064e3b;
+    }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.38rem; margin-bottom: 0.8rem; }
+    .tab-btn {
+      background: var(--page-soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--navy); }
+    .tab-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Interactive Timeline */
+    .tl-strip { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+    .tl-node {
+      flex: 1 1 110px;
+      background: var(--page-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.48rem 0.6rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .tl-node:hover { border-color: var(--navy); }
+    .tl-node.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .tl-year { font-family: var(--font-display); font-weight: 700; font-size: 0.74rem; display: block; }
+    .tl-label { font-size: 0.72rem; opacity: 0.9; }
+    .tl-detail {
+      background: var(--page-soft);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--navy);
+      border-radius: 0 10px 10px 0;
+      padding: 0.95rem 1.1rem;
+    }
+    .tl-detail h3 { font-family: var(--font-display); font-size: 0.92rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .tl-detail p { font-size: 0.84rem; line-height: 1.55; }
+
+
+    /* Subtle Editorial Reference Illustration */
+    .editorial-fig {
+      margin-top: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8f6f2;
+    }
+    .editorial-fig img {
+      width: 100%;
+      max-height: 185px;
+      object-fit: cover;
+      display: block;
+    }
+    .editorial-fig figcaption {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.69rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--line);
+      background: #faf9f6;
+      font-style: italic;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { text-align: left; padding: 0.52rem 0.68rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--page-tint); color: var(--navy); font-family: var(--font-display); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Authors Gallery */
+    .authors-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.72rem; }
+    .author-card {
+      background: var(--page-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .author-head { display: flex; align-items: center; gap: 0.6rem; }
+    .avatar-wrap {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--navy);
+      background: var(--page-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-fb {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif); font-weight: 700; font-size: 1rem; color: #fff;
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+    }
+    .avatar-fb.warm { background: linear-gradient(135deg, #9a3412, var(--gold)); }
+    .avatar-fb.plum { background: linear-gradient(135deg, #6b21a8, var(--rose)); }
+    .a-name { font-weight: 700; font-size: 0.82rem; color: var(--navy); line-height: 1.18; }
+    .a-meta { font-size: 0.69rem; color: var(--ink-muted); }
+    .a-desc { font-size: 0.74rem; line-height: 1.4; color: var(--ink); flex: 1; }
+    .a-links { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .pill-link {
+      font-size: 0.67rem; font-weight: 700; padding: 0.18rem 0.48rem;
+      border-radius: 5px; border: 1px solid var(--line); background: #fff; color: var(--navy);
+    }
+    .pill-link:hover { background: var(--navy); color: #fff; text-decoration: none; }
+    .pill-tag {
+      font-size: 0.65rem; padding: 0.16rem 0.44rem; border-radius: 5px;
+      background: var(--page-tint); color: var(--ink-muted); font-weight: 600;
+    }
+
+    /* Accordions */
+    .acc-item {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 0.48rem;
+      background: var(--page-soft);
+      overflow: hidden;
+    }
+    .acc-btn {
+      width: 100%; text-align: left; background: transparent; border: none;
+      padding: 0.65rem 0.85rem; font-size: 0.83rem; font-weight: 700; color: var(--navy);
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .acc-body {
+      display: none; padding: 0.55rem 0.85rem 0.72rem; font-size: 0.8rem;
+      line-height: 1.48; border-top: 1px solid var(--line); background: #fff;
+    }
+    .acc-item.open .acc-body { display: block; }
+
+    /* Quiz */
+    .quiz-q {
+      background: var(--page-soft); border: 1px solid var(--line);
+      border-radius: 9px; padding: 0.72rem 0.88rem; margin-bottom: 0.58rem;
+    }
+    .quiz-q h4 { font-size: 0.82rem; color: var(--navy); margin-bottom: 0.42rem; }
+    .quiz-opts { display: grid; gap: 0.3rem; }
+    .quiz-opt {
+      text-align: left; background: #fff; border: 1px solid var(--line); color: var(--ink);
+      padding: 0.4rem 0.65rem; border-radius: 6px; font-size: 0.77rem; cursor: pointer;
+    }
+    .quiz-opt:hover { border-color: var(--navy); }
+    .quiz-opt.correct { background: var(--teal-soft); border-color: var(--teal); font-weight: 600; }
+    .quiz-opt.wrong { background: var(--rose-soft); border-color: var(--rose); }
+    .quiz-fb { font-size: 0.75rem; margin-top: 0.35rem; color: var(--ink-muted); display: none; }
+    .quiz-fb.show { display: block; }
+
+    /* Author Conclusion + CC BY 4.0 Page */
+    .cc-box {
+      background: linear-gradient(135deg, #f8fafc 0%, #eef3f8 100%);
+      border: 1.5px solid var(--navy);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 0.85rem;
+    }
+    .cc-badge-svg {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #0f2942;
+      color: #fff;
+      padding: 0.55rem 0.8rem;
+      border-radius: 9px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+    }
+    .cite-box {
+      margin-top: 0.75rem;
+      background: var(--page-soft);
+      border: 1px dashed var(--navy-2);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.76rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .copy-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--gold); color: #0f2942; }
+
+    /* Mandatory Slide References Footer (Smaller Font + Clickable DOI) */
+    .slide-refs {
+      margin-top: 0.95rem;
+      padding: 0.55rem 1.4rem 0.65rem;
+      border-top: 1px dashed var(--line);
+      background: #faf9f6;
+      font-size: 0.67rem;
+      line-height: 1.38;
+      color: var(--ink-muted);
+      position: relative;
+      z-index: 3;
+    }
+    .slide-refs-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.2rem;
+    }
+    .slide-refs-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      font-size: 0.63rem;
+    }
+    .page-folio {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.66rem;
+      color: var(--gold);
+    }
+    .slide-refs ul { list-style: none; display: flex; flex-direction: column; gap: 0.14rem; }
+    .slide-refs a { color: #9a3412; font-weight: 600; word-break: break-all; }
+
+    /* FlipHTML5 Bottom Floating Toolbar */
+    .flip-toolbar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: var(--studio-bar);
+      border: 1px solid var(--studio-border);
+      border-radius: 999px;
+      padding: 0.42rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.38);
+      backdrop-filter: blur(12px);
+      max-width: 96vw;
+      overflow-x: auto;
+    }
+    .tb-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--studio-text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.34rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .tb-btn:hover:not(:disabled) { background: rgba(255,255,255,0.12); color: #fbbf24; }
+    [data-studio="light"] .tb-btn:hover:not(:disabled) { background: rgba(15,41,66,0.08); color: var(--navy); }
+    .tb-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .tb-sep { width: 1px; height: 18px; background: var(--studio-border); flex-shrink: 0; }
+    .tb-page {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fbbf24;
+      padding: 0 0.35rem;
+      white-space: nowrap;
+    }
+    [data-studio="light"] .tb-page { color: var(--navy); }
+
+    /* Modals (Thumbnails Grid & Full DOI Catalog) */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(10, 15, 26, 0.72);
+      z-index: 90; display: none; align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #ffffff; color: var(--ink); border-radius: 12px;
+      width: 100%; max-width: 880px; max-height: 85vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .modal-head {
+      padding: 0.9rem 1.2rem; background: var(--navy); color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-head h2 { font-family: var(--font-display); font-size: 1rem; }
+    .modal-close {
+      background: rgba(255,255,255,0.16); color: #fff; border: none;
+      padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .modal-body { padding: 1rem 1.2rem; overflow-y: auto; }
+    .thumb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.7rem; }
+    .thumb-card {
+      background: var(--page-soft); border: 1.5px solid var(--line); border-radius: 8px;
+      padding: 0.65rem 0.75rem; text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; gap: 0.25rem;
+    }
+    .thumb-card:hover, .thumb-card.active { border-color: var(--gold); background: var(--gold-soft); }
+    .thumb-num { font-family: var(--font-display); font-size: 0.72rem; font-weight: 800; color: var(--gold); }
+    .thumb-title { font-size: 0.78rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
+    .search-input {
+      width: 100%; padding: 0.55rem 0.8rem; border: 1px solid var(--line);
+      border-radius: 8px; margin-bottom: 0.8rem; font-size: 0.85rem;
+    }
+    .ref-row { padding: 0.48rem 0; border-bottom: 1px solid var(--line); font-size: 0.78rem; }
+
+    @media (max-width: 960px) {
+      .sheet-layout, .portfolio-cover { grid-template-columns: 1fr; }
+      .authors-grid, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flip-stage { padding: 0.9rem 0.75rem 5.2rem; }
+      .side-arrow { display: none; }
+      .book-sheet::after { display: none; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .authors-grid { grid-template-columns: 1fr; }
+      .cc-box { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Studio Header -->
+  <header class="flip-header">
+    <div class="flip-brand">
+      <span class="flip-logo">HEM</span>
+      <span>História da Educação Matemática</span>
+    </div>
+    <nav class="header-pills" id="secNav" aria-label="Seções do portfólio">
+      <button class="h-pill active" data-goto="0">Capa</button>
+      <button class="h-pill" data-goto="1">Introdução</button>
+      <button class="h-pill" data-goto="3">Global</button>
+      <button class="h-pill" data-goto="5">América Latina</button>
+      <button class="h-pill" data-goto="7">Brasil</button>
+      <button class="h-pill" data-goto="11">Autores (BR)</button>
+      <button class="h-pill" data-goto="13">Críticas</button>
+      <button class="h-pill" data-goto="14">Sala de Aula</button>
+      <button class="h-pill" data-goto="15">Futuro</button>
+      <button class="h-pill" data-goto="16">Conclusões</button>
+      <button class="h-pill" data-goto="18">Autor &amp; CC BY</button>
+    </nav>
+    <button class="cc-mini-badge" data-goto="18" title="Ir para Conclusão do Autor e Licença CC BY 4.0">CC BY 4.0</button>
+  </header>
+
+  <!-- Floating Flip Arrows -->
+  <button class="side-arrow left" id="sidePrev" aria-label="Página anterior">‹</button>
+  <button class="side-arrow right" id="sideNext" aria-label="Próxima página">›</button>
+
+  <!-- Flipbook Stage -->
+  <main class="flip-stage">
+    <div class="book-wrapper" id="bookWrapper">
+
+      <!-- PÁGINA 1: CAPA PORTFÓLIO -->
+      <section class="book-sheet active no-spine" data-sec="0" data-title="Capa — Portfólio Interativo de Aula">
+        <div class="portfolio-cover">
+          <div class="cover-left">
+            <div>
+              <div class="cover-eyebrow">Portfólio Interativo de Aula · Formação Docente</div>
+              <h1>História da Educação Matemática:<br/>Global, América Latina e Brasil</h1>
+              <p>Um percurso editorial interativo sobre como diferentes sociedades organizaram o ensino, a aprendizagem e a pesquisa em matemática — com galeria de educadores brasileiros (Lattes), críticas historiográficas, práticas de sala de aula, agenda de futuro e referências DOI verificáveis em cada página.</p>
+            </div>
+            <div class="cover-author-box">
+              <strong>Prof. Dr. Uriel José Castellanos Aguirre</strong>
+              Educação Matemática · Licenciatura &amp; Pós-Graduação · Licença Creative Commons CC BY 4.0
+            </div>
+          </div>
+          <div class="cover-right">
+            <div>
+              <div class="toc-preview-title">Sumário Interativo (19 páginas)</div>
+              <div class="toc-preview-list">
+                <button class="toc-row" data-goto="1"><span>01. Introdução e Distinções Conceituais</span><span class="toc-num">p. 02–03</span></button>
+                <button class="toc-row" data-goto="3"><span>02. História Global da Educação Matemática</span><span class="toc-num">p. 04–05</span></button>
+                <button class="toc-row" data-goto="5"><span>03. América Latina: Teorias e Colonialidade</span><span class="toc-num">p. 06–07</span></button>
+                <button class="toc-row" data-goto="7"><span>04. Brasil: Colônia ao Século XXI</span><span class="toc-num">p. 08–11</span></button>
+                <button class="toc-row" data-goto="11"><span>05. Principais Autores no Brasil (Foto &amp; Lattes)</span><span class="toc-num">p. 12–13</span></button>
+                <button class="toc-row" data-goto="13"><span>06. Críticas &amp; Sala de Aula</span><span class="toc-num">p. 14–15</span></button>
+                <button class="toc-row" data-goto="15"><span>07. Perguntas em Aberto e o Futuro</span><span class="toc-num">p. 16</span></button>
+                <button class="toc-row" data-goto="16"><span>08. Conclusões, Quiz &amp; Autor (CC BY 4.0)</span><span class="toc-num">p. 17–19</span></button>
+              </div>
+            </div>
+            <div style="font-size:0.74rem;color:var(--ink-muted);margin-top:0.8rem;">
+              Clique em qualquer item acima ou use as setas laterais / teclado (← →) para virar as páginas.
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências base da obra</span><span class="page-folio">PÁG. 01 / 19</span></div>
+          <ul>
+            <li>KARP, A.; SCHUBRING, G. (Eds.). <em>Handbook on the History of Mathematics Education</em>. Springer, 2014. DOI: <a href="https://doi.org/10.1007/978-1-4614-9155-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-1-4614-9155-2</a></li>
+            <li>AGUILAR, M. S.; BORBA, M. C.; VILLA-OCHOA, J. A. Latin American research on mathematics education. <em>ZDM</em>, 2025. DOI: <a href="https://doi.org/10.1007/s11858-025-01754-4" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-025-01754-4</a> · VALENTE, W. R. <em>Cadernos Cedes</em>, 2021. DOI: <a href="https://doi.org/10.1590/CC245614" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/CC245614</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 2: INTRODUÇÃO I -->
+      <section class="book-sheet" data-sec="1" data-title="Introdução I — Objeto e Distinções Conceituais">
+        <div class="sheet-layout">
+          <aside class="left-rail">
+            <div>
+              <div class="rail-num">01</div>
+              <div class="rail-kicker">Introdução</div>
+              <h2 class="rail-title">O que estuda a História da Educação Matemática?</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Investiga como sociedades escolheram conteúdos, definiram quem podia aprender matemática, formaram professores e articularam ensino, política e cultura.</p>
+            </div>
+            <div class="rail-foot">Eixo conceitual · HM × Hem × HEM</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <h3 class="page-h2">Três objetos relacionados, mas distintos</h3>
+              <p class="page-lead">A distinção epistemológica evita confundir história dos teoremas com história do ensino escolar.</p>
+              <div class="grid-3">
+                <div class="p-card">
+                  <h3>História da Matemática (HM)</h3>
+                  <p>Estuda a gênese e evolução de conceitos, demonstrações, notações e práticas matemáticas nas diferentes civilizações.</p>
+                </div>
+                <div class="p-card">
+                  <h3>História <em>na</em> Ed. Matemática (Hem)</h3>
+                  <p>Emprega problemas, textos e episódios históricos como recurso didático ou objetivo cultural na sala de aula.</p>
+                </div>
+                <div class="p-card highlight">
+                  <h3>História <em>da</em> Ed. Matemática (HEM)</h3>
+                  <p>Analisa historicamente <strong>currículos, livros didáticos, cadernos, provas, instituições, reformas e sujeitos</strong> do ensino de matemática.</p>
+                </div>
+              </div>
+              <div class="callout teal">
+                <strong>Matemática do Ensino (Valente, 2021; Costa, 2026):</strong> A HEM articula a <em>matemática a ensinar</em> (objeto escolar) e a <em>matemática para ensinar</em> (ferramenta profissional docente), revelando a produção histórica de um saber próprio da profissão de professor.
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 02 / 19</span></div>
+          <ul>
+            <li>VALENTE, W. R. História e cultura em educação matemática: a produção da matemática do ensino. <em>Cadernos Cedes</em>, v. 41, n. 115, 2021. DOI: <a href="https://doi.org/10.1590/CC245614" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/CC245614</a></li>
+            <li>COSTA, D. A. A HEM na formação de professores e a matemática do ensino. <em>RPQ</em>, v. 14, n. 41, 2026. DOI: <a href="https://doi.org/10.33361/RPQ.2026.v.14.n.41.1605" target="_blank" rel="noopener noreferrer">https://doi.org/10.33361/RPQ.2026.v.14.n.41.1605</a></li>
+            <li>FURINGHETTI, F.; MATOS, J. M.; MENGHINI, M. (2013). DOI: <a href="https://doi.org/10.1007/978-1-4614-4684-2_9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-1-4614-4684-2_9</a> · VALENTE, W. R. (2010). DOI: <a href="https://doi.org/10.1007/s11858-010-0239-8" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-010-0239-8</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 3: INTRODUÇÃO II -->
+      <section class="book-sheet" data-sec="1" data-title="Introdução II — Fontes e Nota Metodológica">
+        <div class="sheet-layout">
+          <aside class="left-rail">
+            <div>
+              <div class="rail-num">02</div>
+              <div class="rail-kicker">Introdução</div>
+              <h2 class="rail-title">Fontes primárias e recorte metodológico</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Como a pesquisa histórica acessa o cotidiano das escolas passadas — e por que o Brasil aparece com cronologia mais detalhada que a média regional.</p>
+            </div>
+            <div class="rail-foot">Cultura material escolar &amp; História Oral</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <div class="grid-2">
+                <div class="p-card">
+                  <h3>Fontes da pesquisa em HEM</h3>
+                  <ul>
+                    <li><strong>Normativas e currículos:</strong> decretos, programas oficiais, pareceres e diretrizes (ex.: Res. CNE/CP nº 4/2024).</li>
+                    <li><strong>Cultura material:</strong> livros didáticos, cadernos escolares, exames de admissão e materiais manipuláveis.</li>
+                    <li><strong>Imprensa pedagógica:</strong> revistas de ensino, atas de congressos e arquivos de escolas normais.</li>
+                    <li><strong>História oral e acervos pessoais:</strong> entrevistas com docentes, diários e correspondências (GHOEM, GHEMAT).</li>
+                  </ul>
+                </div>
+                <div class="p-card highlight">
+                  <h3>Transparência metodológica</h3>
+                  <p style="margin-bottom:0.5rem;">As fontes permitem construir uma <strong>cronologia nacional mais detalhada para o Brasil</strong> do que para o conjunto dos demais países latino-americanos.</p>
+                  <p>Na revisão regional (Aguilar, Borba &amp; Villa-Ochoa, 2025), a América Latina é abordada principalmente por <strong>linhas teóricas e comunidades de pesquisa</strong>, sem impor uma linha do tempo única e homogênea para toda a região.</p>
+                </div>
+              </div>
+              <div class="callout">
+                <strong>Desnaturalização do currículo:</strong> Olhar para cadernos e provas antigas revela que o currículo atual não é imutável, mas produto de escolhas históricas situadas.
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 03 / 19</span></div>
+          <ul>
+            <li>AGUILAR, M. S.; BORBA, M. C.; VILLA-OCHOA, J. A. (2025). DOI: <a href="https://doi.org/10.1007/s11858-025-01754-4" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-025-01754-4</a> · DE CARVALHO, J. B. P. F.; DASSIE, B. A. (2012). DOI: <a href="https://doi.org/10.1007/s11858-012-0439-5" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-012-0439-5</a></li>
+            <li>VALENTE, W. R. GHEMAT Brasil (2020). DOI: <a href="https://doi.org/10.5944/hme.11.2020.24266" target="_blank" rel="noopener noreferrer">https://doi.org/10.5944/hme.11.2020.24266</a> · PINTO, T. P.; DE MORAIS, M. B. GHOEM (2024). DOI: <a href="https://doi.org/10.1590/1980-4415v38a240069" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/1980-4415v38a240069</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 4: HISTÓRIA GLOBAL I -->
+      <section class="book-sheet" data-sec="3" data-title="História Global I — Da Antiguidade ao Século XIX">
+        <div class="sheet-layout">
+          <aside class="left-rail teal-rail">
+            <div>
+              <div class="rail-num">03</div>
+              <div class="rail-kicker">História Global</div>
+              <h2 class="rail-title">Da Antiguidade ao Século XIX</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Não há uma única trajetória universal: o ensino de matemática variou conforme ofícios, Estados, religiões e projetos de escolarização.</p>
+            </div>
+            <div class="rail-foot">Linha do tempo interativa · AEC / EC</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <h3 class="page-h2">Múltiplas raízes do ensino de matemática</h3>
+              <p class="page-lead">Clique nos marcos temporais abaixo para explorar as finalidades e práticas de cada período:</p>
+              <div class="tl-strip" data-tl="global1">
+                <button class="tl-node active" data-idx="0"><span class="tl-year">3000–500 AEC</span><span class="tl-label">Egito &amp; Mesopotâmia</span></button>
+                <button class="tl-node" data-idx="1"><span class="tl-year">600–300 AEC</span><span class="tl-label">Grécia Antiga</span></button>
+                <button class="tl-node" data-idx="2"><span class="tl-year">Séc. V–XV EC</span><span class="tl-label">Idade Média &amp; Islã</span></button>
+                <button class="tl-node" data-idx="3"><span class="tl-year">Séc. XV–XVIII</span><span class="tl-label">Renascimento &amp; Ilum.</span></button>
+                <button class="tl-node" data-idx="4"><span class="tl-year">Século XIX</span><span class="tl-label">Escola Pública &amp; Infância</span></button>
+              </div>
+              <div class="tl-detail" id="tl-global1-out"></div>
+              <figure class="editorial-fig">
+                <img src="./assets/ilustracao-global.jpg" alt="Ilustração editorial: papiro, compasso, poliedro e tratado geométrico" loading="lazy" />
+                <figcaption>Ilustração editorial de referência: cultura material da matemática escolar da Antiguidade ao século XIX.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 04 / 19</span></div>
+          <ul>
+            <li>KARP, A.; SCHUBRING, G. (2014). DOI: <a href="https://doi.org/10.1007/978-1-4614-9155-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-1-4614-9155-2</a> · SCHUBRING, G. (2021). DOI: <a href="https://doi.org/10.1007/s11858-021-01261-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-021-01261-2</a></li>
+            <li>SARACHO, O. N.; SPODEK, B. (2009). <em>Early Childhood Education Journal</em>. DOI: <a href="https://doi.org/10.1007/s10643-008-0292-x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10643-008-0292-x</a> · MIORIM, M. A. <em>Introdução à História da Educação Matemática</em> (Atual, 1998).</li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 5: HISTÓRIA GLOBAL II -->
+      <section class="book-sheet" data-sec="3" data-title="História Global II — Século XX e Internacionalização">
+        <div class="sheet-layout">
+          <aside class="left-rail teal-rail">
+            <div>
+              <div class="rail-num">04</div>
+              <div class="rail-kicker">História Global</div>
+              <h2 class="rail-title">Século XX: ICMI, reformas e virada social</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Do primeiro movimento internacional de reforma (1908) à consolidação da Educação Matemática como campo interdisciplinar após 1970.</p>
+            </div>
+            <div class="rail-foot">Institucionalização internacional</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Marco / Período</th><th>Desenvolvimento documentado</th><th>Significado histórico</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>1908 · CIEM / ICMI</strong></td><td>Criada em Roma (Felix Klein); propôs integrar aritmética, álgebra e geometria via conceito de função.</td><td>Inaugurou o intercâmbio institucional internacional; pesquisas recuperam a presença pioneira de mulheres nesse espaço.</td></tr>
+                    <tr><td><strong>1957 · Exposição (Espanha)</strong></td><td>Exposição internacional de materiais didáticos em Madri exibiu modelos dinâmicos e manipuláveis.</td><td>Evidenciou que reformar o ensino envolvia repensar materiais e práticas, não apenas programas.</td></tr>
+                    <tr><td><strong>1959–1970s · MMM</strong></td><td>Seminário de Royaumont e grupo Bourbaki impulsionaram teoria dos conjuntos e estruturas algébricas nas escolas.</td><td>Reformas globais foram apropriadas de formas distintas em cada país e suscitaram fortes debates críticos.</td></tr>
+                    <tr><td><strong>Pós-1970 · Virada interdisciplinar</strong></td><td>Diálogo sistemático com psicologia, antropologia, sociologia e tecnologia; expansão de ICMEs e periódicos.</td><td>Incorporação definitiva de resolução de problemas, cultura, equidade e mídias digitais.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 05 / 19</span></div>
+          <ul>
+            <li>FURINGHETTI, F. (2008). <em>ZDM</em>. DOI: <a href="https://doi.org/10.1007/s11858-008-0131-y" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-008-0131-y</a> · DÓLERA-ALMAIDA, J.; CARRILLO-GALLEGO, D. (2023). DOI: <a href="https://doi.org/10.3390/educsci13030265" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/educsci13030265</a></li>
+            <li>DE CORTE, E.; VERSCHAFFEL, L. (2001). DOI: <a href="https://doi.org/10.1016/B0-08-043076-7/02430-X" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/B0-08-043076-7/02430-X</a> · INGLIS, M.; FOSTER, C. (2018). <em>JRME</em>. DOI: <a href="https://doi.org/10.5951/jresematheduc.49.4.0462" target="_blank" rel="noopener noreferrer">https://doi.org/10.5951/jresematheduc.49.4.0462</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 6: AMÉRICA LATINA I -->
+      <section class="book-sheet" data-sec="5" data-title="América Latina I — Produção Teórica Original">
+        <div class="sheet-layout">
+          <aside class="left-rail gold-rail">
+            <div>
+              <div class="rail-num">05</div>
+              <div class="rail-kicker">América Latina</div>
+              <h2 class="rail-title">De receptora a produtora de teorias</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">A região formulou programas de pesquisa próprios com forte impacto internacional e redes de cooperação em português e espanhol.</p>
+            </div>
+            <div class="rail-foot">Navegue pelas 5 abas temáticas</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <div class="tabs" data-tabs="latam">
+                <button class="tab-btn active" data-tab="latam-etno">Etnomatemática</button>
+                <button class="tab-btn" data-tab="latam-socio">Socioepistemologia</button>
+                <button class="tab-btn" data-tab="latam-mod">Modelagem &amp; Etnomodelagem</button>
+                <button class="tab-btn" data-tab="latam-mid">Seres-Humanos-com-Mídias</button>
+                <button class="tab-btn" data-tab="latam-redes">Redes &amp; Congressos</button>
+              </div>
+              <div class="tab-panel active" id="latam-etno">
+                <div class="p-card highlight">
+                  <h3>Programa Etnomatemática</h3>
+                  <p>Articulado internacionalmente por <strong>Ubiratan D'Ambrosio</strong> em diálogo com pesquisadores latino-americanos, investiga as técnicas (<em>ticas</em>) de explicar e lidar com o ambiente (<em>matema</em>) em contextos culturais diversos (<em>etno</em>), questionando o monopólio epistemológico ocidental.</p>
+                </div>
+              </div>
+              <div class="tab-panel" id="latam-socio">
+                <div class="p-card highlight">
+                  <h3>Teoria Socioepistemológica (México — Cinvestav / Ricardo Cantoral)</h3>
+                  <p>Desloca o olhar dos objetos matemáticos isolados para as <strong>práticas sociais</strong> que regulam a construção do saber matemático, com ampla circulação no México, Chile, Colômbia, Argentina e Brasil.</p>
+                </div>
+              </div>
+              <div class="tab-panel" id="latam-mod">
+                <div class="p-card highlight">
+                  <h3>Modelagem Matemática &amp; Etnomodelagem</h3>
+                  <p>Conecta modelagem, saberes comunitários e mudança educacional (Rosa, Cordero, Orey &amp; Carranza, 2022), articulando perspectivas locais (êmicas) e acadêmicas (éticas).</p>
+                </div>
+              </div>
+              <div class="tab-panel" id="latam-mid">
+                <div class="p-card highlight">
+                  <h3>Seres-Humanos-com-Mídias (Marcelo Borba &amp; parcerias)</h3>
+                  <p>Compreende que tecnologias digitais, vídeos e linguagens reorganizam o pensamento matemático coletivo — com destaque para o <strong>Festival de Vídeos Digitais e Educação Matemática (Brasil–Argentina)</strong>.</p>
+                </div>
+              </div>
+              <div class="tab-panel" id="latam-redes">
+                <div class="p-card highlight">
+                  <h3>Redes e Congressos Regionais</h3>
+                  <ul>
+                    <li><strong>CIAEM (desde 1961):</strong> Comitê Interamericano de Educação Matemática.</li>
+                    <li><strong>CLAME / RELME / RELIME:</strong> circulação de pesquisas latino-americanas.</li>
+                    <li><strong>CIHEM (VII edição em 2023):</strong> Congresso Ibero-Americano de História da Educação Matemática.</li>
+                  </ul>
+                </div>
+              </div>
+              <figure class="editorial-fig">
+                <img src="./assets/ilustracao-latam.jpg" alt="Ilustração editorial: quipu andino, simetrias indígenas e caderno de estudos" loading="lazy" />
+                <figcaption>Ilustração editorial de referência: diálogos entre saberes originários latino-americanos, etnomatemática e pesquisa regional.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 06 / 19</span></div>
+          <ul>
+            <li>AGUILAR, M. S.; BORBA, M. C.; VILLA-OCHOA, J. A. (2025). DOI: <a href="https://doi.org/10.1007/s11858-025-01754-4" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-025-01754-4</a> · ROSA, M. et al. (2022). DOI: <a href="https://doi.org/10.1007/978-3-031-04271-3" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-3-031-04271-3</a></li>
+            <li>BORBA, M. C. et al. (2025). DOI: <a href="https://doi.org/10.1007/s11858-025-01710-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-025-01710-2</a> · MORALES-LÓPEZ, Y.; PICADO ALFARO, M. (2023). DOI: <a href="https://doi.org/10.5281/zenodo.11248261" target="_blank" rel="noopener noreferrer">https://doi.org/10.5281/zenodo.11248261</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 7: AMÉRICA LATINA II -->
+      <section class="book-sheet" data-sec="5" data-title="América Latina II — Colonialidade e Multilinguismo">
+        <div class="sheet-layout">
+          <aside class="left-rail gold-rail">
+            <div>
+              <div class="rail-num">06</div>
+              <div class="rail-kicker">América Latina</div>
+              <h2 class="rail-title">Colonialidade, tradução e línguas</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Como modelos coloniais e reformas europeias foram apropriados e tensionados em territórios desiguais e multilíngues.</p>
+            </div>
+            <div class="rail-foot">Perspectiva decolonial &amp; indígena</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <div class="grid-2">
+                <div class="p-card">
+                  <h3>Colonialidade e apropriação local</h3>
+                  <p>Schubring (2021) destaca a necessidade de analisar a história internacional do ensino sob a lente da <strong>colonialidade e decolonialidade do conhecimento</strong>. A circulação entre França e Brasil (1880–1960), estudada por Valente (2017), mostra traduções seletivas, não cópia mecânica.</p>
+                </div>
+                <div class="p-card">
+                  <h3>Contextos indígenas multilíngues</h3>
+                  <p>Pesquisas no <strong>Brasil, Peru e Colômbia</strong> (Parra, Mendes, Valero &amp; Villavicencio Ubillús, 2016) demonstram que políticas linguísticas, revitalização de línguas originárias e participação comunitária redefinem o acesso e o sentido da matemática escolar.</p>
+                </div>
+              </div>
+              <div class="callout">
+                <strong>Diversidade regional:</strong> Apesar de heranças coloniais compartilhadas, cada país latino-americano apresenta ritmos próprios de escolarização, formação docente e institucionalização acadêmica (Karp &amp; Schubring, 2014).
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 07 / 19</span></div>
+          <ul>
+            <li>SCHUBRING, G. (2021). <em>ZDM</em>. DOI: <a href="https://doi.org/10.1007/s11858-021-01261-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-021-01261-2</a> · PARRA, A. et al. (2016). DOI: <a href="https://doi.org/10.1007/978-3-319-14511-2_4" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-3-319-14511-2_4</a></li>
+            <li>VALENTE, W. R. (2017). <em>Bolema</em>. DOI: <a href="https://doi.org/10.1590/1980-4415v31n57a18" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/1980-4415v31n57a18</a> · KARP, A.; SCHUBRING, G. (2014). DOI: <a href="https://doi.org/10.1007/978-1-4614-9155-2_17" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-1-4614-9155-2_17</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 8: BRASIL I -->
+      <section class="book-sheet" data-sec="7" data-title="Brasil I — Colônia, Império e Positivismo (1500–1930)">
+        <div class="sheet-layout">
+          <aside class="left-rail">
+            <div>
+              <div class="rail-num">07</div>
+              <div class="rail-kicker">História no Brasil</div>
+              <h2 class="rail-title">Colônia, Império e Positivismo (1500–1930)</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Dos colégios jesuíticos e academias militares à influência positivista e aos manuais escolares do início da República.</p>
+            </div>
+            <div class="rail-foot">Linha do tempo interativa · Brasil</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <p class="page-lead">Selecione um período para explorar evidências documentais e instituições:</p>
+              <div class="tl-strip" data-tl="brasil1">
+                <button class="tl-node active" data-idx="0"><span class="tl-year">1500–1808</span><span class="tl-label">Colônia &amp; Aulas Régias</span></button>
+                <button class="tl-node" data-idx="1"><span class="tl-year">1808–1889</span><span class="tl-label">Império &amp; Pedro II</span></button>
+                <button class="tl-node" data-idx="2"><span class="tl-year">1870–1930</span><span class="tl-label">Positivismo</span></button>
+                <button class="tl-node" data-idx="3"><span class="tl-year">1885–1929</span><span class="tl-label">Liceu &amp; Trajano</span></button>
+              </div>
+              <div class="tl-detail" id="tl-brasil1-out"></div>
+              <figure class="editorial-fig">
+                <img src="./assets/ilustracao-brasil.jpg" alt="Ilustração editorial: colégio histórico oitocentista, esquadro e caderno de aritmética" loading="lazy" />
+                <figcaption>Ilustração editorial de referência: instituições escolares, instrumentos de desenho e cadernos na trajetória brasileira.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 08 / 19</span></div>
+          <ul>
+            <li>SILVA DA SILVA, C. M. (1999). <em>Historia Mathematica</em>. DOI: <a href="https://doi.org/10.1006/hmat.1999.2251" target="_blank" rel="noopener noreferrer">https://doi.org/10.1006/hmat.1999.2251</a> · DALCIN, A. (2010). Scopus: <a href="https://www.scopus.com/pages/publications/79960280215" target="_blank" rel="noopener noreferrer">https://www.scopus.com/pages/publications/79960280215</a></li>
+            <li>RODRIGUÊS, J. M. S.; COSTA, D. A. (2019). DOI: <a href="https://doi.org/10.17648/acta.scientiae.5450" target="_blank" rel="noopener noreferrer">https://doi.org/10.17648/acta.scientiae.5450</a> · DE CARVALHO, J. B. P. F.; DASSIE, B. A. (2012). DOI: <a href="https://doi.org/10.1007/s11858-012-0439-5" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-012-0439-5</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 9: BRASIL II -->
+      <section class="book-sheet" data-sec="7" data-title="Brasil II — Escola Nova, Reforma 1931 e Ensino Técnico">
+        <div class="sheet-layout">
+          <aside class="left-rail">
+            <div>
+              <div class="rail-num">08</div>
+              <div class="rail-kicker">História no Brasil</div>
+              <h2 class="rail-title">Escola Nova, Reforma de 1931 e Cálculo</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Renovação pedagógica na formação continuada mineira, unificação da disciplina Matemática e mudanças no ensino técnico.</p>
+            </div>
+            <div class="rail-foot">Brasil · Décadas de 1920 a 1950</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <div class="grid-3">
+                <div class="p-card">
+                  <h3>Escola Nova em MG (1927–1928)</h3>
+                  <p>Escritos autobiográficos e cadernos de <strong>Alda Lodi</strong> e <strong>Maria da Glória Arreguy</strong> documentam como a formação continuada na Escola de Aperfeiçoamento fez circular métodos ativos de aritmética.</p>
+                </div>
+                <div class="p-card highlight">
+                  <h3>Reforma Francisco Campos (1931)</h3>
+                  <p>Articulada por <strong>Euclides Roxo</strong> (Colégio Pedro II e IE-RJ) em diálogo com Felix Klein, unificou Aritmética, Álgebra e Geometria na disciplina <strong>Matemática</strong>, centrada na ideia de função.</p>
+                </div>
+                <div class="p-card">
+                  <h3>Cálculo: Geral vs. Técnico</h3>
+                  <p>A entrada e a saída do Cálculo Diferencial e Integral nos programas de ensino geral e técnico ao longo do século XX acompanharam leis e projetos políticos e econômicos.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 09 / 19</span></div>
+          <ul>
+            <li>MAGALHÃES GOMES, M. L. (2011). Scopus: <a href="https://www.scopus.com/pages/publications/84055197783" target="_blank" rel="noopener noreferrer">https://www.scopus.com/pages/publications/84055197783</a> · FONSECA, N. M. L. et al. (2014). DOI: <a href="https://doi.org/10.1590/s2236-34592014000100002" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/s2236-34592014000100002</a></li>
+            <li>DASSIE, B. A.; DE CARVALHO, J. B. P. F. (2010). Scopus: <a href="https://www.scopus.com/pages/publications/79960215151" target="_blank" rel="noopener noreferrer">https://www.scopus.com/pages/publications/79960215151</a> · DA SILVA, R. C.; SCHUBRING, G. (2016). DOI: <a href="https://doi.org/10.1590/2236-3459/54093" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/2236-3459/54093</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 10: BRASIL III -->
+      <section class="book-sheet" data-sec="7" data-title="Brasil III — Movimento da Matemática Moderna (MMM)">
+        <div class="sheet-layout">
+          <aside class="left-rail">
+            <div>
+              <div class="rail-num">09</div>
+              <div class="rail-kicker">História no Brasil</div>
+              <h2 class="rail-title">Movimento da Matemática Moderna</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Congressos Nacionais (1955–1966), grupos regionais de difusão e apropriações locais contrastantes entre Brasil e Portugal.</p>
+            </div>
+            <div class="rail-foot">Brasil · 1955–1975</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <div class="tabs" data-tabs="mmm">
+                <button class="tab-btn active" data-tab="mmm-sp">GEEM (SP)</button>
+                <button class="tab-btn" data-tab="mmm-ba">Bahia</button>
+                <button class="tab-btn" data-tab="mmm-pr">NEDEM (PR)</button>
+                <button class="tab-btn" data-tab="mmm-rsrj">GEEMPA &amp; GEPEM</button>
+                <button class="tab-btn" data-tab="mmm-brpt">Brasil × Portugal</button>
+              </div>
+              <div class="tab-panel active" id="mmm-sp">
+                <div class="p-card highlight"><h3>GEEM — São Paulo (1961)</h3><p>Fundado e presidido por <strong>Osvaldo Sangiorgi</strong>, promoveu cursos massivos para professores e difundiu a coleção <em>Matemática – Curso Moderno</em> (Prêmio Jabuti 1964), marco editorial da teoria dos conjuntos nas escolas.</p></div>
+              </div>
+              <div class="tab-panel" id="mmm-ba">
+                <div class="p-card highlight"><h3>Bahia — Congressos e CECIBA</h3><p>Salvador sediou o <strong>I Congresso Nacional de Ensino da Matemática (1955)</strong>. <strong>Martha Dantas</strong> e <strong>Omar Catunda</strong> lideraram experiências formativas e materiais modernizadores na Bahia.</p></div>
+              </div>
+              <div class="tab-panel" id="mmm-pr">
+                <div class="p-card highlight"><h3>NEDEM — Paraná</h3><p>Criado por <strong>Osny Antonio Dacol</strong>, combinou livros próprios, cursos para docentes e materiais concretos (como blocos lógicos) sob o lema de que "não é difícil ensinar Matemática".</p></div>
+              </div>
+              <div class="tab-panel" id="mmm-rsrj">
+                <div class="p-card highlight"><h3>GEEMPA (RS, 1970) e GEPEM (RJ, 1976)</h3><p><strong>Ester Pilar Grossi</strong> (GEEMPA) articulou a renovação matemática aos anos iniciais; <strong>Maria Laura Mouzinho Leite Lopes</strong> (GEPEM) impulsionou pesquisa e pós-graduação no Rio de Janeiro.</p></div>
+              </div>
+              <div class="tab-panel" id="mmm-brpt">
+                <div class="p-card highlight"><h3>Estudo comparado: Brasil × Portugal</h3><p>Pinto (2010) contrapõe <strong>Osvaldo Sangiorgi</strong> (Brasil) e <strong>José Sebastião e Silva</strong> (Portugal), mostrando como contextos institucionais distintos geraram apropriações muito diferentes do mesmo movimento internacional.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 10 / 19</span></div>
+          <ul>
+            <li>D'AMBROSIO, B. S. (1991). <em>ESM</em>. DOI: <a href="https://doi.org/10.1007/BF00302717" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/BF00302717</a> · PINTO, N. B.; NOVAES, B. W. D. (2019). DOI: <a href="https://doi.org/10.17648/acta.scientiae.v21issEid5234" target="_blank" rel="noopener noreferrer">https://doi.org/10.17648/acta.scientiae.v21issEid5234</a></li>
+            <li>PINTO, N. B. (2010). Scopus: <a href="https://www.scopus.com/pages/publications/79960214270" target="_blank" rel="noopener noreferrer">https://www.scopus.com/pages/publications/79960214270</a> · PINHEIRO, N. A. M.; RIOS, D. F. (2010). Scopus: <a href="https://www.scopus.com/pages/publications/79960231281" target="_blank" rel="noopener noreferrer">https://www.scopus.com/pages/publications/79960231281</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 11: BRASIL IV -->
+      <section class="book-sheet" data-sec="7" data-title="Brasil IV — Consolidação Científica e Século XXI">
+        <div class="sheet-layout">
+          <aside class="left-rail">
+            <div>
+              <div class="rail-num">10</div>
+              <div class="rail-kicker">História no Brasil</div>
+              <h2 class="rail-title">Consolidação do campo e Século XXI</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Da fundação do PPGEM (1984) e da SBEM (1988) à pesquisa coletiva em HEM e à Resolução CNE/CP nº 4/2024.</p>
+            </div>
+            <div class="rail-foot">Brasil · 1970–2026</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <div class="grid-2">
+                <div class="p-card">
+                  <h3>Marcos institucionais (1970–2000)</h3>
+                  <ul>
+                    <li><strong>1970–1995:</strong> práticas inovadoras e formação continuada em MG (<strong>Maria do Carmo Vila</strong>) e Rio Claro (<strong>Lourdes Onuchic</strong>).</li>
+                    <li><strong>1984 · PPGEM UNESP Rio Claro:</strong> primeiro programa stricto sensu em Educação Matemática (D'Ambrosio, Bicudo).</li>
+                    <li><strong>1988 · SBEM:</strong> fundação em Maringá (PR), estruturando ENEMs, SIPEMs e periódicos.</li>
+                    <li><strong>Anos 1990:</strong> PCN de Matemática (<strong>Célia Carolino Pires</strong>) e Etnomatemática no MST (<strong>Gelsa Knijnik</strong>).</li>
+                  </ul>
+                </div>
+                <div class="p-card highlight">
+                  <h3>Século XXI: Pesquisa Coletiva &amp; Políticas</h3>
+                  <ul>
+                    <li><strong>Grupos coletivos:</strong> <strong>HIFEM</strong>, <strong>GHEMAT Brasil</strong> (repositório digital e pesquisa em rede) e <strong>GHOEM</strong> (história oral).</li>
+                    <li><strong>Tendências (Fiorentini, 1995):</strong> mapeamento das concepções formalista, empírico-ativista, tecnicista, construtivista e socioetnocultural.</li>
+                    <li><strong>Resolução CNE/CP nº 4/2024:</strong> recoloca a articulação entre teoria, prática e <em>matemática do ensino</em> na licenciatura (Costa, 2026).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 11 / 19</span></div>
+          <ul>
+            <li>BICUDO, M. A. V. (2025). <em>Bolema</em>. DOI: <a href="https://doi.org/10.1590/1980-4415v39a252025" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/1980-4415v39a252025</a> · FERNANDES, F. S.; VALENTE, W. R. (2019). DOI: <a href="https://doi.org/10.1590/1980-4415V33N63E01" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/1980-4415V33N63E01</a></li>
+            <li>KNIJNIK, G. (1999). DOI: <a href="https://doi.org/10.1007/BF02652731" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/BF02652731</a> · FIORENTINI, D. (1995). DOI: <a href="https://doi.org/10.20396/zet.v3i4.8646877" target="_blank" rel="noopener noreferrer">https://doi.org/10.20396/zet.v3i4.8646877</a> · COSTA, D. A. (2026). DOI: <a href="https://doi.org/10.33361/RPQ.2026.v.14.n.41.1605" target="_blank" rel="noopener noreferrer">https://doi.org/10.33361/RPQ.2026.v.14.n.41.1605</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 12: PRINCIPAIS AUTORES NO BRASIL I (COM FOTO E LATTES) -->
+      <section class="book-sheet no-spine" data-sec="11" data-title="Principais Autores no Brasil I — Galeria com Foto e Lattes">
+        <div class="sheet-layout full" style="padding:1.35rem 1.7rem 0.6rem;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.7rem;">
+            <div>
+              <div style="font-family:var(--font-display);font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);">Parte 5 · Educadores da Matemática no Brasil</div>
+              <h2 class="page-h2" style="margin-bottom:0.15rem;">Galeria de educadoras e educadores de destaque</h2>
+              <p class="page-lead" style="margin-bottom:0;">Seleção documentada (não exaustiva) com retratos, links do Currículo Lattes e acervos históricos (figuras anteriores a 1999 precedem o Lattes).</p>
+            </div>
+            <div class="tabs" id="authorFilter" style="margin-bottom:0;">
+              <button class="tab-btn active" data-filter="all">Todos (9)</button>
+              <button class="tab-btn" data-filter="mulher">Mulheres (5)</button>
+              <button class="tab-btn" data-filter="homem">Homens (4)</button>
+              <button class="tab-btn" data-filter="lattes">Com Lattes</button>
+            </div>
+          </div>
+
+          <div class="authors-grid" id="authorsGrid">
+            <article class="author-card" data-gender="homem" data-lattes="no">
+              <div class="author-head">
+                <div class="avatar-wrap">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Ubiratan_d%27Ambrosio_%28IHCM%29.jpg" alt="Ubiratan D'Ambrosio" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                  <div class="avatar-fb" style="display:none;">UD</div>
+                </div>
+                <div><div class="a-name">Ubiratan D'Ambrosio</div><div class="a-meta">1932–2021 · UNICAMP / UNESP</div></div>
+              </div>
+              <p class="a-desc">Criador do Programa Etnomatemática e pioneiro da pós-graduação na UNESP Rio Claro. Prêmio Kenneth O. May (2001) e Medalha Felix Klein (2005).</p>
+              <div class="a-links">
+                <a class="pill-link" href="https://pt.wikipedia.org/wiki/Ubiratan_D%27Ambrosio" target="_blank" rel="noopener noreferrer">Biografia / Foto</a>
+                <a class="pill-link" href="https://doi.org/10.47976/RBHM2021v20n4101-10" target="_blank" rel="noopener noreferrer">DOI RBHM</a>
+              </div>
+            </article>
+
+            <article class="author-card" data-gender="homem" data-lattes="no">
+              <div class="author-head">
+                <div class="avatar-wrap"><div class="avatar-fb">ER</div></div>
+                <div><div class="a-name">Euclides Roxo</div><div class="a-meta">1890–1950 · Colégio Pedro II</div></div>
+              </div>
+              <p class="a-desc">Articulador da Reforma Francisco Campos (1931), que unificou a disciplina Matemática no ensino secundário brasileiro.</p>
+              <div class="a-links">
+                <a class="pill-link" href="https://www.ghemat.com.br/itens/euclides-roxo" target="_blank" rel="noopener noreferrer">Acervo GHEMAT</a>
+                <span class="pill-tag">Anterior ao Lattes</span>
+              </div>
+            </article>
+
+            <article class="author-card" data-gender="mulher" data-lattes="no">
+              <div class="author-head">
+                <div class="avatar-wrap"><div class="avatar-fb plum">AL</div></div>
+                <div><div class="a-name">Alda Lodi</div><div class="a-meta">1898–2002 · Escola de Aperfeiçoamento (MG)</div></div>
+              </div>
+              <p class="a-desc">Referência na formação continuada de professoras em Minas Gerais; ensinou metodologia da aritmética sob a Escola Nova.</p>
+              <div class="a-links">
+                <a class="pill-link" href="https://www.ghemat.com.br/itens/alda-lodi" target="_blank" rel="noopener noreferrer">Acervo GHEMAT</a>
+                <span class="pill-tag">Anterior ao Lattes</span>
+              </div>
+            </article>
+
+            <article class="author-card" data-gender="homem" data-lattes="no">
+              <div class="author-head">
+                <div class="avatar-wrap"><div class="avatar-fb warm">OS</div></div>
+                <div><div class="a-name">Osvaldo Sangiorgi</div><div class="a-meta">1921–2017 · USP / GEEM</div></div>
+              </div>
+              <p class="a-desc">Fundador do GEEM (1961) e principal divulgador da Matemática Moderna no Brasil por meio de livros e guias para professores.</p>
+              <div class="a-links">
+                <a class="pill-link" href="https://pt.wikipedia.org/wiki/Osvaldo_Sangiorgi" target="_blank" rel="noopener noreferrer">Biografia</a>
+                <a class="pill-link" href="https://www.ghemat.com.br/centro-de-documentacao-acervo" target="_blank" rel="noopener noreferrer">Acervo GHEMAT</a>
+              </div>
+            </article>
+
+            <article class="author-card" data-gender="homem" data-lattes="no">
+              <div class="author-head">
+                <div class="avatar-wrap"><div class="avatar-fb warm">OD</div></div>
+                <div><div class="a-name">Osny Antonio Dacol</div><div class="a-meta">Paraná · NEDEM</div></div>
+              </div>
+              <p class="a-desc">Fundador do NEDEM, destacou-se na difusão da Matemática Moderna no Paraná via livros didáticos e cursos docentes.</p>
+              <div class="a-links">
+                <a class="pill-link" href="https://doi.org/10.17648/acta.scientiae.v21issEid5234" target="_blank" rel="noopener noreferrer">DOI (NEDEM)</a>
+              </div>
+            </article>
+
+            <article class="author-card" data-gender="mulher" data-lattes="yes">
+              <div class="author-head">
+                <div class="avatar-wrap"><div class="avatar-fb plum">LO</div></div>
+                <div><div class="a-name">Lourdes de la Rosa Onuchic</div><div class="a-meta">UNESP Rio Claro · GTERP</div></div>
+              </div>
+              <p class="a-desc">Atuação marcante na formação de professores em Rio Claro, estudos da MMM e liderança em Resolução de Problemas.</p>
+              <div class="a-links">
+                <a class="pill-link" href="http://lattes.cnpq.br/8641323605322627" target="_blank" rel="noopener noreferrer">Currículo Lattes</a>
+                <a class="pill-link" href="https://scholar.google.com/citations?user=CsOvG2kAAAAJ&hl=pt-BR" target="_blank" rel="noopener noreferrer">Scholar</a>
+              </div>
+            </article>
+
+            <article class="author-card" data-gender="mulher" data-lattes="yes">
+              <div class="author-head">
+                <div class="avatar-wrap">
+                  <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0zexP43Ps8tsPaFJKdFkolv1fbkGqBvHiG90I1vMr0Yeq9OKvL4RUZuHoTUMNbqvvA5FCxrZa14DAxHsYe_VbnJ-NXPiH2Y3LydSrm73SJ-Yvm8Z6ogYnrNtVDFxuPYa0Oib7taYpLXs/s1600/mqdefault.jpg" alt="Célia Maria Carolino Pires" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                  <div class="avatar-fb plum" style="display:none;">CP</div>
+                </div>
+                <div><div class="a-name">Célia Maria Carolino Pires</div><div class="a-meta">1948–2017 · PUC-SP / SBEM</div></div>
+              </div>
+              <p class="a-desc">Atuou nas reformas curriculares paulistas (1980s) e coordenou os PCN de Matemática. Ex-presidente da SBEM e da FISEM.</p>
+              <div class="a-links">
+                <a class="pill-link" href="http://lattes.cnpq.br/9434245879107726" target="_blank" rel="noopener noreferrer">Currículo Lattes</a>
+                <a class="pill-link" href="https://bv.fapesp.br/pt/pesquisador/103267/celia-maria-carolino-pires/" target="_blank" rel="noopener noreferrer">BV-FAPESP</a>
+              </div>
+            </article>
+
+            <article class="author-card" data-gender="mulher" data-lattes="yes">
+              <div class="author-head">
+                <div class="avatar-wrap"><div class="avatar-fb">MV</div></div>
+                <div><div class="a-name">Maria do Carmo Vila</div><div class="a-meta">COLTEC / UFMG</div></div>
+              </div>
+              <p class="a-desc">Destacou-se em Minas Gerais por práticas docentes inovadoras e formação continuada de professores entre 1970 e 1995.</p>
+              <div class="a-links">
+                <a class="pill-link" href="http://lattes.cnpq.br/5072820963792314" target="_blank" rel="noopener noreferrer">Currículo Lattes</a>
+                <a class="pill-link" href="https://doi.org/10.1590/1980-4415V35N69A12" target="_blank" rel="noopener noreferrer">DOI Bolema</a>
+              </div>
+            </article>
+
+            <article class="author-card" data-gender="mulher" data-lattes="yes">
+              <div class="author-head">
+                <div class="avatar-wrap"><div class="avatar-fb plum">MD</div></div>
+                <div><div class="a-name">Maria do Carmo S. Domite</div><div class="a-meta">FE-USP · Etnomatemática</div></div>
+              </div>
+              <p class="a-desc">Pesquisadora em etnomatemática e formação docente indígena; refletiu sobre cultura escolar e seu trabalho com Paulo Freire.</p>
+              <div class="a-links">
+                <a class="pill-link" href="http://lattes.cnpq.br/3351678365014905" target="_blank" rel="noopener noreferrer">Currículo Lattes</a>
+                <a class="pill-link" href="https://bv.fapesp.br/pt/pesquisador/92564/maria-do-carmo-santos-domite/" target="_blank" rel="noopener noreferrer">BV-FAPESP</a>
+              </div>
+            </article>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 12 / 19</span></div>
+          <ul>
+            <li>BICUDO, M. A. V. (2023). DOI: <a href="https://doi.org/10.1007/978-3-031-31293-9_2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-3-031-31293-9_2</a> · TOILLIER, J. S. (2025). DOI: <a href="https://doi.org/10.1590/1980-4415v39a240148" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/1980-4415v39a240148</a></li>
+            <li>BRITIS, GODOY &amp; VIANNA (2019). DOI: <a href="https://doi.org/10.1590/1980-4415v33n63a20" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/1980-4415v33n63a20</a> · MELILLO &amp; GOMES (2021). DOI: <a href="https://doi.org/10.1590/1980-4415V35N69A12" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/1980-4415V35N69A12</a> · DOMITE (2014). Scopus: <a href="https://www.scopus.com/pages/publications/85121045743" target="_blank" rel="noopener noreferrer">https://www.scopus.com/pages/publications/85121045743</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 13: PRINCIPAIS AUTORES II -->
+      <section class="book-sheet" data-sec="11" data-title="Principais Autores no Brasil II — Diálogos e Contemporâneos">
+        <div class="sheet-layout">
+          <aside class="left-rail">
+            <div>
+              <div class="rail-num">11</div>
+              <div class="rail-kicker">Autores no Brasil</div>
+              <h2 class="rail-title">Diálogos históricos e lideranças atuais</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Outras referências documentadas pelas fontes e pesquisadores contemporâneos com Currículo Lattes ativo na área.</p>
+            </div>
+            <div class="rail-foot">Rede acadêmica brasileira</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <div class="grid-2">
+                <div class="p-card">
+                  <h3>Outras figuras históricas e diálogos</h3>
+                  <ul>
+                    <li><strong>Maria da Glória Arreguy:</strong> escritos autobiográficos sobre formação de professoras e aritmética em Minas Gerais (anos 1920).</li>
+                    <li><strong>Antonio Trajano:</strong> manuais didáticos que introduziram ideias algébricas no ensino primário brasileiro.</li>
+                    <li><strong>Paulo Freire (1921–1997):</strong> educador cuja obra transcende a área, mas dialogou diretamente com a Educação Matemática pela atenção à cultura dos estudantes (Domite, 2014).</li>
+                  </ul>
+                </div>
+                <div class="p-card highlight">
+                  <h3>Lideranças contemporâneas (Lattes)</h3>
+                  <ul>
+                    <li><strong>Wagner Rodrigues Valente (UNIFESP / GHEMAT):</strong> <a href="http://lattes.cnpq.br/0648590779429965" target="_blank" rel="noopener noreferrer">Lattes</a> · <a href="https://bv.fapesp.br/pt/pesquisador/7127/wagner-rodrigues-valente/" target="_blank" rel="noopener noreferrer">BV-FAPESP</a></li>
+                    <li><strong>Maria Aparecida Viggiani Bicudo (UNESP):</strong> <a href="http://lattes.cnpq.br/1432728078910527" target="_blank" rel="noopener noreferrer">Lattes</a></li>
+                    <li><strong>Marcelo de Carvalho Borba (UNESP / GPIMEM):</strong> <a href="http://lattes.cnpq.br/4055717099002218" target="_blank" rel="noopener noreferrer">Lattes</a></li>
+                    <li><strong>Gelsa Knijnik (UNISINOS):</strong> <a href="http://lattes.cnpq.br/8744369266395118" target="_blank" rel="noopener noreferrer">Lattes</a></li>
+                    <li><strong>Maria Ângela Miorim (UNICAMP / HIFEM):</strong> autora de <em>Introdução à História da Educação Matemática</em> (1998).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 13 / 19</span></div>
+          <ul>
+            <li>GODOY, E. V.; BRITIS, K. G.; VIANNA, C. R. (2021). DOI: <a href="https://doi.org/10.17648/acta.scientiae.6465" target="_blank" rel="noopener noreferrer">https://doi.org/10.17648/acta.scientiae.6465</a> · D'AMBROSIO, U.; BORBA, M. C. (2010). DOI: <a href="https://doi.org/10.1007/s11858-010-0261-x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-010-0261-x</a></li>
+            <li>ALVES, C. A.; DA SILVA, L. L. (2023). <em>Cadernos de Pesquisa</em>. DOI: <a href="https://doi.org/10.1590/198053149694" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/198053149694</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 14: CRÍTICAS À HEM -->
+      <section class="book-sheet" data-sec="13" data-title="Críticas à História da Educação Matemática">
+        <div class="sheet-layout">
+          <aside class="left-rail gold-rail">
+            <div>
+              <div class="rail-num">12</div>
+              <div class="rail-kicker">Críticas Historiográficas</div>
+              <h2 class="rail-title">Quatro grandes críticas à HEM</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">A historiografia contemporânea questiona seus próprios vieses: apagamento de mulheres, eurocentrismo, falsas dicotomias e uso anedótico.</p>
+            </div>
+            <div class="rail-foot">Clique nos painéis para expandir</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <div class="acc-item open">
+                <button class="acc-btn">1. Narrativas centradas em "heróis" silenciam professoras e escolas <span>▾</span></button>
+                <div class="acc-body">Focar apenas em leis federais e grandes reformadores invisibiliza o trabalho cotidiano escolar e a contribuição histórica de <strong>mulheres educadoras</strong> (Furinghetti, 2008; Magalhães Gomes, 2011).</div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-btn">2. Eurocentrismo, colonialidade e a metáfora das bacias de D'Ambrosio <span>▾</span></button>
+                <div class="acc-body">Tratar a matemática ocidental como padrão único apaga saberes indígenas, africanos e latino-americanos. D'Ambrosio (1999) propõe a metáfora da <em>bacia hidrográfica</em> (múltiplos afluentes) e Schubring (2021) cobra olhar decolonial.</div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-btn">3. Falsas dicotomias pedagógicas (procedimental × conceitual) <span>▾</span></button>
+                <div class="acc-body"><strong>Kieran (2013)</strong> demonstra que opor rigidamente "tradicional/procedimental" e "moderno/conceitual" distorce tanto a história quanto a prática efetiva de sala de aula.</div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-btn">4. Uso anedótico da história e promessas pedagógicas não verificadas <span>▾</span></button>
+                <div class="acc-body">Quadros biográficos isolados não mudam a aprendizagem; muitas alegações sobre o potencial didático da história exigem investigação empírica rigorosa (Souto, 2010; Chorlay, Clark &amp; Tzanakis, 2022).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 14 / 19</span></div>
+          <ul>
+            <li>KIERAN, C. (2013). DOI: <a href="https://doi.org/10.1007/978-1-4614-6977-3_7" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-1-4614-6977-3_7</a> · CHORLAY, R.; CLARK, K. M.; TZANAKIS, C. (2022). DOI: <a href="https://doi.org/10.1007/s11858-022-01442-7" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-022-01442-7</a></li>
+            <li>SOUTO, R. M. A. (2010). Scopus: <a href="https://www.scopus.com/pages/publications/79960258114" target="_blank" rel="noopener noreferrer">https://www.scopus.com/pages/publications/79960258114</a> · SCHUBRING, G. (2021). DOI: <a href="https://doi.org/10.1007/s11858-021-01261-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-021-01261-2</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 15: SALA DE AULA -->
+      <section class="book-sheet" data-sec="14" data-title="Como Explorar a HEM em Sala de Aula">
+        <div class="sheet-layout">
+          <aside class="left-rail teal-rail">
+            <div>
+              <div class="rail-num">13</div>
+              <div class="rail-kicker">Prática Pedagógica</div>
+              <h2 class="rail-title">Como explorar a HEM em sala de aula</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Articulando os "porquês" de Jankvist (2009) a oficinas práticas com fontes escolares e problemas históricos.</p>
+            </div>
+            <div class="rail-foot">Da teoria à sala de aula</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <div class="grid-2">
+                <div class="p-card highlight">
+                  <h3>Matriz de Jankvist (2009)</h3>
+                  <ul>
+                    <li><strong>História como ferramenta (<em>tool</em>):</strong> motiva, revela obstáculos epistemológicos e apresenta métodos alternativos de resolução.</li>
+                    <li><strong>História como objetivo (<em>goal</em>):</strong> desenvolve visão crítica da matemática como construção humana, cultural e histórica.</li>
+                  </ul>
+                </div>
+                <div class="p-card">
+                  <h3>5 Estratégias concretas</h3>
+                  <ul>
+                    <li><strong>1. Comparação de livros:</strong> capítulo da MMM (1960s) vs. livro atual.</li>
+                    <li><strong>2. Provas e cadernos antigos:</strong> exames de admissão ao ginásio.</li>
+                    <li><strong>3. Problemas originais:</strong> métodos egípcios, babilônicos ou coloniais.</li>
+                    <li><strong>4. História oral:</strong> entrevistas com docentes aposentados.</li>
+                    <li><strong>5. Investigação local:</strong> saberes comunitários em diálogo com o currículo.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="callout teal">
+                <strong>Oficina na licenciatura:</strong> Comparar a abordagem da álgebra em Antonio Trajano, Euclides Roxo (1931), Osvaldo Sangiorgi (MMM) e BNCC — perguntando com Freudenthal: <em>o que mudou, por que mudou e quem se beneficiou?</em>
+              </div>
+              <figure class="editorial-fig">
+                <img src="./assets/ilustracao-sala.jpg" alt="Ilustração editorial: livro didático antigo ao lado de tablet geométrico e régua" loading="lazy" />
+                <figcaption>Ilustração editorial de referência: diálogo entre manuais históricos e tecnologias digitais na sala de aula contemporânea.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 15 / 19</span></div>
+          <ul>
+            <li>JANKVIST, U. T. (2009). <em>ESM</em>. DOI: <a href="https://doi.org/10.1007/s10649-008-9174-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10649-008-9174-9</a> · LOPEZ-REAL, F. (2004). DOI: <a href="https://doi.org/10.1093/teamat/23.3.133" target="_blank" rel="noopener noreferrer">https://doi.org/10.1093/teamat/23.3.133</a></li>
+            <li>CHORLAY, CLARK &amp; TZANAKIS (2022). DOI: <a href="https://doi.org/10.1007/s11858-022-01442-7" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-022-01442-7</a> · COSTA, D. A. (2026). DOI: <a href="https://doi.org/10.33361/RPQ.2026.v.14.n.41.1605" target="_blank" rel="noopener noreferrer">https://doi.org/10.33361/RPQ.2026.v.14.n.41.1605</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 16: PERGUNTAS E O FUTURO -->
+      <section class="book-sheet no-spine" data-sec="15" data-title="Perguntas em Aberto e o Futuro da Educação Matemática">
+        <div class="sheet-layout full" style="padding:1.35rem 1.7rem 0.6rem;">
+          <div style="font-family:var(--font-display);font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--gold);">Parte 8 · Perguntas em Aberto e Agenda de Futuro</div>
+          <h2 class="page-h2">A partir desses autores: o que segue em aberto e para onde encaminhar?</h2>
+          <p class="page-lead">Que matemática ensinar, para quem e com quais finalidades; como conectá-la às condições de vida dos estudantes; e como formar professores para sustentar isso na prática.</p>
+
+          <div class="tabs" data-tabs="futuro">
+            <button class="tab-btn active" data-tab="fut-perguntas">Perguntas dos Educadores</button>
+            <button class="tab-btn" data-tab="fut-pesquisa">Fronteiras de Pesquisa</button>
+            <button class="tab-btn" data-tab="fut-debate">Debate: Cultura × Escola</button>
+            <button class="tab-btn" data-tab="fut-agenda">Agenda Prática (5 Passos)</button>
+          </div>
+
+          <div class="tab-panel active" id="fut-perguntas">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Legado / Autores</th><th>Pergunta em aberto</th><th>Encaminhamento possível</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>D'Ambrosio &amp; Domite</strong></td><td>Como relacionar saberes comunitários e matemática escolar sem reduzi-los a ilustração?</td><td>Investigações participativas explicitando conceitos matemáticos (ex.: MST — Knijnik, 1999).</td></tr>
+                  <tr><td><strong>Roxo, Sangiorgi &amp; Dacol</strong></td><td>Como tornar reformas relevantes sem supor aplicação uniforme em todas as escolas?</td><td>Acompanhar interpretações e adaptações docentes locais (Brasil × Portugal — Pinto, 2010).</td></tr>
+                  <tr><td><strong>Lodi, Onuchic &amp; Vila</strong></td><td>Que formação ajuda o professor a articular matemática, pedagogia e necessidades da turma?</td><td>Formação continuada colaborativa com planejamento conjunto e reflexão (UFU — Lins et al., 2025).</td></tr>
+                  <tr><td><strong>Célia Carolino Pires</strong></td><td>Como construir um currículo comum que garanta acesso e acolha diferenças territoriais?</td><td>Investigar adaptações locais possíveis e seus efeitos (Giordano, Sousa &amp; Haetinger, 2023).</td></tr>
+                  <tr><td><strong>Paulo Freire &amp; Domite</strong></td><td>Como usar a matemática para ler problemas sociais sem esvaziar o rigor matemático?</td><td>Investigações com dados territoriais e argumentação (7º ano, Pindamonhangaba — Aljbaae et al., 2026).</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="fut-pesquisa">
+            <div class="grid-3">
+              <div class="p-card"><h3>Línguas &amp; Cultura</h3><p>Educação indígena multilíngue (BR, PE, CO — Parra et al., 2016) e necessidade de formação matemática específica para integrar etnomatemática à geometria (Sunzuma &amp; Maharaj, 2019).</p></div>
+              <div class="p-card"><h3>Tecnologia &amp; Inclusão</h3><p>Adaptação para deficiência intelectual; preparo e utilidade percebida em plataformas digitais (Díaz-Suárez et al., 2025; Backfisch et al., 2020); desigualdade pós-pandemia (Borba, 2021; Castro et al., 2020).</p></div>
+              <div class="p-card"><h3>Problemas Sociais &amp; Memória</h3><p>Modelagem e educação financeira crítica além do foco individual (Carato Mazzi et al., 2024) e registro de trajetórias docentes via história oral e grupos coletivos (Alves &amp; Silva, 2023).</p></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="fut-debate">
+            <div class="grid-3">
+              <div class="p-card"><h3>1. Articulação Curricular</h3><p>Usar práticas culturais como complemento ou ponto de partida para a matemática formal, sob lente acadêmica sensível às diferenças (Rowlands &amp; Carson, 2002).</p></div>
+              <div class="p-card"><h3>2. Crítica Conceitual</h3><p>Examinar dificuldades de transposição didática e verificar a dimensão crítica da etnomatemática caso a caso (Barton, 1996; Vithal &amp; Skovsmose, 1997; Skovsmose, 2022).</p></div>
+              <div class="p-card"><h3>3. Contra Superficialidade</h3><p>Conexões culturais rasas podem reforçar estereótipos se ignorarem colonialismo e diversidade (Stavrou &amp; Miller, 2017). Contextualizar não garante inclusão automática.</p></div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="fut-agenda">
+            <div class="p-card highlight">
+              <h3>Roteiro prático em 5 passos (síntese propositiva)</h3>
+              <ol>
+                <li><strong>Pergunta local:</strong> escolher tema com turma/comunidade (água, transporte, orçamento) definindo os conceitos matemáticos.</li>
+                <li><strong>Planejamento colaborativo:</strong> prever múltiplas representações e condições reais de participação.</li>
+                <li><strong>Registro do processo:</strong> documentar produções, estratégias, dificuldades e ajustes docentes.</li>
+                <li><strong>Avaliação multidimensional:</strong> conceitos, argumentação, participação e pertinência comunitária.</li>
+                <li><strong>Revisão e compartilhamento:</strong> comparar contextos sem supor transferência automática.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 16 / 19</span></div>
+          <ul>
+            <li>LINS et al. (2025). DOI: <a href="https://doi.org/10.1590/S1678-4634202551293074por" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/S1678-4634202551293074por</a> · ALJBAAE et al. (2026). DOI: <a href="https://doi.org/10.33361/RPQ.2026.v.14.n.43.1539" target="_blank" rel="noopener noreferrer">https://doi.org/10.33361/RPQ.2026.v.14.n.43.1539</a></li>
+            <li>BORBA (2021). DOI: <a href="https://doi.org/10.1007/s10649-021-10043-2" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10649-021-10043-2</a> · CARATO MAZZI et al. (2024). DOI: <a href="https://doi.org/10.1590/1980-4415v38a2400441" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/1980-4415v38a2400441</a> · PENTEADO &amp; SKOVSMOSE (2022). DOI: <a href="https://doi.org/10.11647/obp.0316" target="_blank" rel="noopener noreferrer">https://doi.org/10.11647/obp.0316</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 17: PRINCIPAIS CONCLUSÕES (HOMENS E MULHERES) -->
+      <section class="book-sheet" data-sec="16" data-title="Principais Conclusões — Autores Homens e Mulheres">
+        <div class="sheet-layout">
+          <aside class="left-rail">
+            <div>
+              <div class="rail-num">14</div>
+              <div class="rail-kicker">Síntese Geral</div>
+              <h2 class="rail-title">Principais conclusões (homens e mulheres)</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Cinco teses estruturantes da aula e reconhecimento equilibrado de protagonistas femininas e masculinos (lista ilustrativa).</p>
+            </div>
+            <div class="rail-foot">Pluralidade de vozes na HEM</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <div class="grid-2">
+                <div class="p-card">
+                  <h3>5 Conclusões estruturantes</h3>
+                  <ol>
+                    <li><strong>Historicidade:</strong> a matemática escolar resulta de disputas políticas, econômicas e culturais.</li>
+                    <li><strong>Protagonismo regional:</strong> América Latina e Brasil criaram teorias originais e redes próprias.</li>
+                    <li><strong>Múltiplas vozes:</strong> fontes escolares e história oral recuperam professoras e comunidades antes silenciadas.</li>
+                    <li><strong>Critério didático:</strong> superar anedotas articulando história como <em>ferramenta</em> e <em>objetivo</em>.</li>
+                    <li><strong>Horizonte ético:</strong> unir rigor conceitual, formação docente, cultura e justiça social.</li>
+                  </ol>
+                </div>
+                <div class="p-card highlight">
+                  <h3>Protagonistas citados</h3>
+                  <div class="grid-2" style="gap:0.5rem;">
+                    <div>
+                      <div style="font-weight:700;font-size:0.76rem;color:var(--rose);margin-bottom:0.25rem;">Mulheres</div>
+                      <ul style="font-size:0.74rem;">
+                        <li>Alda Lodi &amp; M. Glória Arreguy</li>
+                        <li>Martha Dantas, Ester Grossi &amp; M. Laura M. Leite Lopes</li>
+                        <li>Lourdes Onuchic &amp; M. Aparecida Bicudo</li>
+                        <li>Célia Carolino Pires, M. Carmo Vila &amp; M. Carmo Domite</li>
+                        <li>Gelsa Knijnik, M. Ângela Miorim, Beatriz D'Ambrosio, F. Furinghetti &amp; C. Kieran</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div style="font-weight:700;font-size:0.76rem;color:var(--navy);margin-bottom:0.25rem;">Homens</div>
+                      <ul style="font-size:0.74rem;">
+                        <li>Felix Klein &amp; Hans Freudenthal</li>
+                        <li>Euclides Roxo &amp; Antonio Trajano</li>
+                        <li>Osvaldo Sangiorgi &amp; Osny Dacol</li>
+                        <li>Ubiratan D'Ambrosio &amp; Paulo Freire</li>
+                        <li>Wagner Valente, Marcelo Borba, G. Schubring, A. Karp, U. Jankvist, O. Skovsmose &amp; D. Fiorentini</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências citadas nesta página</span><span class="page-folio">PÁG. 17 / 19</span></div>
+          <ul>
+            <li>FURINGHETTI, F. (2008). DOI: <a href="https://doi.org/10.1007/s11858-008-0131-y" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11858-008-0131-y</a> · MAGALHÃES GOMES &amp; GARNICA (2021). Scopus: <a href="https://www.scopus.com/pages/publications/85101508349" target="_blank" rel="noopener noreferrer">https://www.scopus.com/pages/publications/85101508349</a> · RIBEIRO et al. (2018). DOI: <a href="https://doi.org/10.1007/978-3-319-93455-6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-3-319-93455-6</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 18: QUIZ INTERATIVO -->
+      <section class="book-sheet" data-sec="16" data-title="Verificação Interativa — Quiz de Revisão">
+        <div class="sheet-layout">
+          <aside class="left-rail teal-rail">
+            <div>
+              <div class="rail-num">15</div>
+              <div class="rail-kicker">Autoavaliação</div>
+              <h2 class="rail-title">Quiz de revisão da aula</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Verifique sua compreensão sobre objeto da HEM, classificação de Jankvist, educadoras brasileiras e críticas historiográficas.</p>
+            </div>
+            <div class="rail-foot">Feedback imediato por questão</div>
+          </aside>
+          <div class="right-pane">
+            <div id="quizContainer"></div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Referências das questões</span><span class="page-folio">PÁG. 18 / 19</span></div>
+          <ul>
+            <li>VALENTE (2021). DOI: <a href="https://doi.org/10.1590/CC245614" target="_blank" rel="noopener noreferrer">https://doi.org/10.1590/CC245614</a> · JANKVIST (2009). DOI: <a href="https://doi.org/10.1007/s10649-008-9174-9" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10649-008-9174-9</a> · KIERAN (2013). DOI: <a href="https://doi.org/10.1007/978-1-4614-6977-3_7" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/978-1-4614-6977-3_7</a></li>
+          </ul>
+        </footer>
+      </section>
+
+      <!-- PÁGINA 19: CONCLUSÃO DO AUTOR + CREATIVE COMMONS CC BY 4.0 -->
+      <section class="book-sheet no-spine" data-sec="18" data-title="Conclusão do Autor & Licença Creative Commons CC BY 4.0">
+        <div class="sheet-layout">
+          <aside class="left-rail">
+            <div>
+              <div class="rail-num">CC</div>
+              <div class="rail-kicker">Conclusão do Autor &amp; Licença Aberta</div>
+              <h2 class="rail-title">Prof. Dr. Uriel José Castellanos Aguirre</h2>
+              <div class="rail-accent-line"></div>
+              <p class="rail-summary">Educação Matemática · Universidade Estadual de Santa Cruz (UESC) / Pesquisa em Formação Docente e História da Educação Matemática.</p>
+              <div style="margin-top:1rem;display:flex;flex-direction:column;gap:0.45rem;">
+                <a class="pill-link" style="justify-content:center;text-align:center;" href="http://lattes.cnpq.br/6479213510946258" target="_blank" rel="noopener noreferrer">Currículo Lattes do Autor</a>
+                <a class="pill-link" style="justify-content:center;text-align:center;" href="https://urielcastellanos.wordpress.com/" target="_blank" rel="noopener noreferrer">Portal Acadêmico (WordPress)</a>
+              </div>
+            </div>
+            <div class="rail-foot">Recurso Educacional Aberto (REA) · 2026</div>
+          </aside>
+          <div class="right-pane">
+            <div>
+              <h3 class="page-h2">Considerações finais do autor</h3>
+              <p style="font-size:0.88rem;line-height:1.62;color:var(--ink);margin-bottom:0.75rem;">
+                Estudar a <strong>História da Educação Matemática</strong> — em diálogo entre o cenário global, a criatividade teórica latino-americana e a riqueza das trajetórias brasileiras — é um exercício de emancipação profissional. Quando compreendemos que livros didáticos, reformas curriculares e práticas de sala de aula foram construídos por mulheres e homens situados em seu tempo, deixamos de enxergar o currículo como destino fixo e passamos a assumir nosso papel como <strong>autores críticos de práticas educativas mais justas, rigorosas e culturalmente vivas</strong>.
+              </p>
+              <p style="font-size:0.86rem;line-height:1.6;color:var(--ink-muted);">
+                Este material foi concebido como um <strong>Recurso Educacional Aberto (REA)</strong> para cursos de licenciatura, pós-graduação e formação continuada de professores que ensinam matemática. Sinta-se à vontade para utilizá-lo em aula, adaptá-lo ao seu território e ampliá-lo com novas fontes locais.
+              </p>
+
+              <!-- Selo Creative Commons CC BY 4.0 -->
+              <div class="cc-box">
+                <div class="cc-badge-svg" aria-label="Selo Creative Commons CC BY 4.0">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M10.5 9.5a2.8 2.8 0 1 0 0 5M15.8 9.5a2.8 2.8 0 1 0 0 5"></path>
+                  </svg>
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <circle cx="12" cy="8.2" r="1.8"></circle>
+                    <path d="M9.5 16.5v-3.5a2.5 2.5 0 0 1 5 0v3.5"></path>
+                  </svg>
+                  <span>CC BY 4.0</span>
+                </div>
+                <div style="font-size:0.8rem;line-height:1.48;color:var(--ink);">
+                  <strong>Licença Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)</strong><br/>
+                  Você tem o direito de <strong>compartilhar</strong> (copiar e redistribuir em qualquer suporte ou formato) e <strong>adaptar</strong> (remixar, transformar e criar a partir do material para qualquer fim), desde que atribua o devido crédito ao autor e indique se foram feitas alterações.
+                  <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer" style="font-weight:700;">Ver texto completo da licença →</a>
+                </div>
+              </div>
+
+              <!-- Citação sugerida ABNT com botão copiar -->
+              <div class="cite-box">
+                <div id="abntCite">
+                  <strong>Como citar (ABNT):</strong> CASTELLANOS AGUIRRE, Uriel José. <em>História da Educação Matemática: Perspectiva Global, América Latina e Brasil</em> [Apresentação interativa]. 2026. Licença CC BY 4.0. Disponível em: https://urielcastellanos.wordpress.com/.
+                </div>
+                <button class="copy-btn" id="copyCiteBtn">Copiar citação</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-refs">
+          <div class="slide-refs-head"><span class="slide-refs-title">Licenciamento &amp; Créditos</span><span class="page-folio">PÁG. 19 / 19</span></div>
+          <ul>
+            <li>CREATIVE COMMONS. Atribuição 4.0 Internacional (CC BY 4.0). Disponível em: <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer">https://creativecommons.org/licenses/by/4.0/deed.pt-br</a></li>
+            <li>CASTELLANOS AGUIRRE, U. J. Currículo Lattes: <a href="http://lattes.cnpq.br/6479213510946258" target="_blank" rel="noopener noreferrer">http://lattes.cnpq.br/6479213510946258</a> · Portal: <a href="https://urielcastellanos.wordpress.com/" target="_blank" rel="noopener noreferrer">https://urielcastellanos.wordpress.com/</a></li>
+          </ul>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FlipHTML5-Style Floating Bottom Toolbar -->
+  <nav class="flip-toolbar" aria-label="Barra de controle do flipbook">
+    <button class="tb-btn" id="tbFirst" title="Primeira página">⏮</button>
+    <button class="tb-btn" id="tbPrev" title="Página anterior">◀</button>
+    <span class="tb-page" id="tbCounter">01 / 19</span>
+    <button class="tb-btn" id="tbNext" title="Próxima página">▶</button>
+    <button class="tb-btn" id="tbLast" title="Última página">⏭</button>
+    <span class="tb-sep"></span>
+    <button class="tb-btn" id="openThumbsBtn">Miniaturas</button>
+    <button class="tb-btn" id="openRefsBtn">Catálogo DOI</button>
+    <span class="tb-sep"></span>
+    <button class="tb-btn" id="zoomOutBtn" title="Reduzir zoom">−</button>
+    <button class="tb-btn" id="zoomResetBtn" title="Zoom 100%">100%</button>
+    <button class="tb-btn" id="zoomInBtn" title="Aumentar zoom">+</button>
+    <span class="tb-sep"></span>
+    <button class="tb-btn" id="studioToggle">Estúdio</button>
+    <button class="tb-btn" id="fsBtn" title="Tela cheia">Tela cheia</button>
+  </nav>
+
+  <!-- Thumbnails Modal -->
+  <div class="modal-backdrop" id="thumbsModal" role="dialog" aria-modal="true" aria-label="Miniaturas das páginas">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Miniaturas do Portfólio (19 páginas)</h2>
+        <button class="modal-close" data-close="thumbsModal">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <div class="thumb-grid" id="thumbGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full DOI Catalog Modal -->
+  <div class="modal-backdrop" id="refsModal" role="dialog" aria-modal="true" aria-label="Catálogo completo de referências DOI">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Catálogo Pesquisável de Referências (DOI / Scopus)</h2>
+        <button class="modal-close" data-close="refsModal">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" class="search-input" id="refSearch" placeholder="Filtrar por autor, ano, periódico ou tema (ex.: Valente, 2025, Etnomatemática, Bolema)..." />
+        <div id="refsCatalog"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sheets = Array.from(document.querySelectorAll('.book-sheet'));
+      const secBtns = Array.from(document.querySelectorAll('#secNav .h-pill'));
+      const sidePrev = document.getElementById('sidePrev');
+      const sideNext = document.getElementById('sideNext');
+      const tbFirst = document.getElementById('tbFirst');
+      const tbPrev = document.getElementById('tbPrev');
+      const tbNext = document.getElementById('tbNext');
+      const tbLast = document.getElementById('tbLast');
+      const tbCounter = document.getElementById('tbCounter');
+      let current = 0;
+      let zoom = 1;
+
+      // Studio light/dark preference
+      const root = document.documentElement;
+      try {
+        const saved = localStorage.getItem('hem_flip_studio');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-studio', saved);
+      } catch (e) {}
+
+      document.getElementById('studioToggle').addEventListener('click', () => {
+        const next = root.getAttribute('data-studio') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-studio', next);
+        try { localStorage.setItem('hem_flip_studio', next); } catch (e) {}
+      });
+
+      function goTo(idx) {
+        if (idx < 0 || idx >= sheets.length) return;
+        const goingBack = idx < current;
+        sheets[current].classList.remove('active', 'flip-prev');
+        current = idx;
+        sheets[current].classList.add('active');
+        if (goingBack) sheets[current].classList.add('flip-prev');
+
+        const pad = n => String(n).padStart(2, '0');
+        tbCounter.textContent = `${pad(current + 1)} / ${pad(sheets.length)}`;
+        const isFirst = current === 0;
+        const isLast = current === sheets.length - 1;
+        sidePrev.disabled = tbPrev.disabled = tbFirst.disabled = isFirst;
+        sideNext.disabled = tbNext.disabled = tbLast.disabled = isLast;
+
+        const sec = sheets[current].getAttribute('data-sec');
+        secBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-goto') === sec));
+        document.querySelectorAll('.thumb-card').forEach((t, i) => t.classList.toggle('active', i === current));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      sidePrev.addEventListener('click', () => goTo(current - 1));
+      sideNext.addEventListener('click', () => goTo(current + 1));
+      tbFirst.addEventListener('click', () => goTo(0));
+      tbPrev.addEventListener('click', () => goTo(current - 1));
+      tbNext.addEventListener('click', () => goTo(current + 1));
+      tbLast.addEventListener('click', () => goTo(sheets.length - 1));
+
+      document.querySelectorAll('[data-goto]').forEach(el => {
+        el.addEventListener('click', () => goTo(Number(el.getAttribute('data-goto'))));
+      });
+
+      // Zoom controls
+      function applyZoom(val) {
+        zoom = Math.max(0.8, Math.min(1.2, val));
+        root.style.setProperty('--zoom', zoom.toFixed(2));
+        document.getElementById('zoomResetBtn').textContent = `${Math.round(zoom * 100)}%`;
+      }
+      document.getElementById('zoomOutBtn').addEventListener('click', () => applyZoom(zoom - 0.1));
+      document.getElementById('zoomInBtn').addEventListener('click', () => applyZoom(zoom + 0.1));
+      document.getElementById('zoomResetBtn').addEventListener('click', () => applyZoom(1));
+
+      // Fullscreen
+      document.getElementById('fsBtn').addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+          } else if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        } catch (e) {}
+      });
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (document.querySelector('.modal-backdrop.open')) {
+          if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          return;
+        }
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') goTo(current + 1);
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(current - 1);
+        else if (e.key === 'Home') goTo(0);
+        else if (e.key === 'End') goTo(sheets.length - 1);
+      });
+
+      // Timelines
+      const timelines = {
+        global1: [
+          { title: '3000–500 AEC · Egito e Mesopotâmia', body: 'Escolas de escribas (<em>Edubba</em>) e papiros (Rhind) formavam administradores e agrimensores por meio de problemas práticos, tábuas numéricas e procedimentos algorítmicos.' },
+          { title: '600–300 AEC · Grécia Antiga', body: 'A matemática assume caráter formativo filosófico (Academia de Platão) e organização axiomático-dedutiva com os <em>Elementos</em> de Euclides, referência escolar por dois milênios.' },
+          { title: 'Séculos V–XV EC · Idade Média & Mundo Islâmico', body: 'Na Europa, o <em>Quadrivium</em> estruturava o ensino superior; no mundo islâmico, centros como Bagdá expandiram a álgebra e o sistema indo-arábico, difundidos pelas escolas de ábaco.' },
+          { title: 'Séculos XV–XVIII EC · Renascimento e Iluminismo', body: 'A imprensa multiplicou manuais comerciais e científicos; a engenharia militar e a navegação impulsionaram academias técnicas e a introdução gradual do cálculo.' },
+          { title: 'Século XIX · Escola Pública e Infância', body: 'Sistemas nacionais expandiram o ensino primário; propostas como Pestalozzi, aritmética mental e o jardim de infância de Froebel pensaram a matemática para crianças pequenas (Saracho &amp; Spodek, 2009).' }
+        ],
+        brasil1: [
+          { title: '1500–1808 · Colônia e Aulas Régias', body: 'No ensino jesuítico (<em>Ratio Studiorum</em>), a matemática era secundária; após 1759, surgiram as Aulas Régias e aulas militares de fortificação e artilharia.' },
+          { title: '1808–1889 · Império e Colégio Pedro II (1837)', body: 'A Academia Real Militar (1810) e o Colégio Pedro II (1837) definiram o padrão curricular do ensino secundário sob forte influência francesa.' },
+          { title: '1870–1930 · Influência do Positivismo', body: 'Docentes das academias militares e de engenharia moldaram currículos e livros sob a filosofia de Auguste Comte; essa influência declinou após 1930 (Silva da Silva, 1999).' },
+          { title: '1885–1929 · Liceu Coração de Jesus e Antonio Trajano', body: 'O Liceu Coração de Jesus (SP) transitou do ensino profissional ao introdutório (Dalcin, 2010), enquanto manuais de <strong>Antonio Trajano</strong> levaram ideias de álgebra ao ensino primário (Rodriguês &amp; Costa, 2019).' }
+        ]
+      };
+
+      function bindTimeline(key) {
+        const strip = document.querySelector(`[data-tl="${key}"]`);
+        const out = document.getElementById(`tl-${key}-out`);
+        if (!strip || !out) return;
+        const nodes = Array.from(strip.querySelectorAll('.tl-node'));
+        function render(i) {
+          nodes.forEach((n, idx) => n.classList.toggle('active', idx === i));
+          out.innerHTML = `<h3>${timelines[key][i].title}</h3><p>${timelines[key][i].body}</p>`;
+        }
+        nodes.forEach((n, idx) => n.addEventListener('click', () => render(idx)));
+        render(0);
+      }
+      bindTimeline('global1');
+      bindTimeline('brasil1');
+
+      // Tabs
+      document.querySelectorAll('[data-tabs]').forEach(bar => {
+        const btns = Array.from(bar.querySelectorAll('.tab-btn'));
+        const sheet = bar.closest('.book-sheet');
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-tab');
+            btns.forEach(b => b.classList.toggle('active', b === btn));
+            sheet.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === target));
+          });
+        });
+      });
+
+      // Author Filter
+      const filterBar = document.getElementById('authorFilter');
+      if (filterBar) {
+        const btns = Array.from(filterBar.querySelectorAll('.tab-btn'));
+        const cards = Array.from(document.querySelectorAll('#authorsGrid .author-card'));
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            const f = btn.getAttribute('data-filter');
+            btns.forEach(b => b.classList.toggle('active', b === btn));
+            cards.forEach(c => {
+              const g = c.getAttribute('data-gender');
+              const l = c.getAttribute('data-lattes');
+              const show = f === 'all' || (f === 'mulher' && g === 'mulher') || (f === 'homem' && g === 'homem') || (f === 'lattes' && l === 'yes');
+              c.style.display = show ? 'flex' : 'none';
+            });
+          });
+        });
+      }
+
+      // Accordions
+      document.querySelectorAll('.acc-btn').forEach(btn => {
+        btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+      });
+
+      // Quiz
+      const quizData = [
+        {
+          q: '1. O que diferencia a História da Educação Matemática (HEM) da História da Matemática (HM)?',
+          opts: [
+            'A HEM investiga práticas de ensino, currículos, materiais, instituições e sujeitos envolvidos na educação matemática.',
+            'A HEM estuda apenas biografias de matemáticos da Antiguidade.',
+            'Não há distinção metodológica entre ambas.'
+          ],
+          ans: 0,
+          fb: 'Correto! A HEM toma como objeto os processos históricos de ensino e a produção da matemática do ensino (Valente, 2021).'
+        },
+        {
+          q: '2. Para Jankvist (2009), usar a história como "objetivo" (goal) significa:',
+          opts: [
+            'Inserir curiosidades rápidas apenas para distrair a turma.',
+            'Compreender a matemática como atividade humana, cultural e historicamente situada.',
+            'Eliminar a resolução de exercícios algébricos.'
+          ],
+          ans: 1,
+          fb: 'Exato! Como objetivo (goal), a história amplia a visão epistemológica e cultural sobre o que é a matemática.'
+        },
+        {
+          q: '3. Qual educadora brasileira coordenou a elaboração dos PCN de Matemática e presidiu a SBEM?',
+          opts: ['Alda Lodi', 'Célia Maria Carolino Pires', 'Maria da Glória Arreguy'],
+          ans: 1,
+          fb: 'Correto! Célia Maria Carolino Pires teve papel central nas reformas paulistas (1980s), nos PCN e na SBEM.'
+        },
+        {
+          q: '4. Qual é a "falsa dicotomia" criticada por Kieran (2013)?',
+          opts: [
+            'Opor artificialmente compreensão conceitual e habilidades procedimentais.',
+            'Distinguir história oral de fontes impressas.',
+            'Separar ensino primário e ensino superior.'
+          ],
+          ans: 0,
+          fb: 'Muito bem! Kieran (2013) mostra que conceitual e procedimental não são polos excludentes na história nem na sala de aula.'
+        }
+      ];
+
+      const quizContainer = document.getElementById('quizContainer');
+      quizData.forEach((item, qi) => {
+        const box = document.createElement('div');
+        box.className = 'quiz-q';
+        box.innerHTML = `<h4>${item.q}</h4><div class="quiz-opts"></div><div class="quiz-fb" id="qfb-${qi}"></div>`;
+        const optsWrap = box.querySelector('.quiz-opts');
+        item.opts.forEach((optText, oi) => {
+          const b = document.createElement('button');
+          b.className = 'quiz-opt';
+          b.textContent = optText;
+          b.addEventListener('click', () => {
+            optsWrap.querySelectorAll('.quiz-opt').forEach((el, idx) => {
+              el.classList.remove('correct', 'wrong');
+              if (idx === item.ans) el.classList.add('correct');
+              else if (idx === oi) el.classList.add('wrong');
+            });
+            const fb = document.getElementById(`qfb-${qi}`);
+            fb.textContent = oi === item.ans ? item.fb : 'Veja a alternativa correta destacada em verde: ' + item.fb;
+            fb.classList.add('show');
+          });
+          optsWrap.appendChild(b);
+        });
+        quizContainer.appendChild(box);
+      });
+
+      // Copy ABNT citation button (no alert)
+      const copyBtn = document.getElementById('copyCiteBtn');
+      copyBtn.addEventListener('click', () => {
+        const txt = 'CASTELLANOS AGUIRRE, Uriel José. História da Educação Matemática: Perspectiva Global, América Latina e Brasil [Apresentação interativa]. 2026. Licença CC BY 4.0. Disponível em: https://urielcastellanos.wordpress.com/.';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        copyBtn.textContent = 'Citação copiada ✓';
+        setTimeout(() => { copyBtn.textContent = 'Copiar citação'; }, 2200);
+      });
+
+      // Thumbnails Modal
+      const thumbsModal = document.getElementById('thumbsModal');
+      const thumbGrid = document.getElementById('thumbGrid');
+      sheets.forEach((s, i) => {
+        const card = document.createElement('button');
+        card.className = 'thumb-card' + (i === 0 ? ' active' : '');
+        card.innerHTML = `<span class="thumb-num">PÁG. ${String(i + 1).padStart(2, '0')}</span><span class="thumb-title">${s.getAttribute('data-title')}</span>`;
+        card.addEventListener('click', () => {
+          goTo(i);
+          thumbsModal.classList.remove('open');
+        });
+        thumbGrid.appendChild(card);
+      });
+      document.getElementById('openThumbsBtn').addEventListener('click', () => thumbsModal.classList.add('open'));
+
+      // Full DOI Catalog Modal
+      const fullRefs = [
+        { ref: 'AGUILAR, M. S.; BORBA, M. C.; VILLA-OCHOA, J. A. (2025). Latin American research on mathematics education: a narrative review. ZDM.', url: 'https://doi.org/10.1007/s11858-025-01754-4' },
+        { ref: 'ALJBAAE, S. F. F. et al. (2026). Critical Mathematics Education and educational equity: critical reading of territory. RPQ.', url: 'https://doi.org/10.33361/RPQ.2026.v.14.n.43.1539' },
+        { ref: 'ALVES, C. A.; DA SILVA, L. L. (2023). Research groups in mathematics education. Cadernos de Pesquisa.', url: 'https://doi.org/10.1590/198053149694' },
+        { ref: 'BACKFISCH, I. et al. (2020). Professional knowledge or motivation? Technology-enhanced lesson plans. Learning and Instruction.', url: 'https://doi.org/10.1016/j.learninstruc.2019.101300' },
+        { ref: 'BARTON, B. (1996). Making sense of ethnomathematics. ESM.', url: 'https://doi.org/10.1007/BF00143932' },
+        { ref: 'BICUDO, M. A. V. (2023). Ubiratan D\'Ambrosio and graduate studies. Springer.', url: 'https://doi.org/10.1007/978-3-031-31293-9_2' },
+        { ref: 'BICUDO, M. A. V. (2025). PPGEM UNESP Rio Claro (1984–2000). Bolema.', url: 'https://doi.org/10.1590/1980-4415v39a252025' },
+        { ref: 'BORBA, M. C. (2021). The future of mathematics education since COVID-19. ESM.', url: 'https://doi.org/10.1007/s10649-021-10043-2' },
+        { ref: 'BORBA, M. C. et al. (2025). Digital video festivals (Brazil–Argentina). ZDM.', url: 'https://doi.org/10.1007/s11858-025-01710-2' },
+        { ref: 'BRITIS, K. G.; GODOY, E. V.; VIANNA, C. R. (2019). Célia Maria Carolino Pires. Bolema.', url: 'https://doi.org/10.1590/1980-4415v33n63a20' },
+        { ref: 'CARATO MAZZI, L. et al. (2024). Financial Education and Social Justice. Bolema.', url: 'https://doi.org/10.1590/1980-4415v38a2400441' },
+        { ref: 'CASTRO, W. F. et al. (2020). Mathematics Education Research Agenda in Latin America. EJMSTE.', url: 'https://doi.org/10.29333/ejmste/9277' },
+        { ref: 'CHORLAY, R.; CLARK, K. M.; TZANAKIS, C. (2022). History of mathematics in mathematics education. ZDM.', url: 'https://doi.org/10.1007/s11858-022-01442-7' },
+        { ref: 'COSTA, D. A. (2026). A HEM na formação de professores e a matemática do ensino. RPQ.', url: 'https://doi.org/10.33361/RPQ.2026.v.14.n.41.1605' },
+        { ref: 'DA SILVA, R. C.; SCHUBRING, G. (2016). Cálculo no ensino geral e técnico. História da Educação.', url: 'https://doi.org/10.1590/2236-3459/54093' },
+        { ref: 'DALCIN, A. (2010). Liceu Coração de Jesus (1885–1929). Bolema.', url: 'https://www.scopus.com/pages/publications/79960280215' },
+        { ref: 'D\'AMBROSIO, B. S. (1991). The Modern Mathematics Reform Movement in Brazil. ESM.', url: 'https://doi.org/10.1007/BF00302717' },
+        { ref: 'D\'AMBROSIO, U.; BORBA, M. C. (2010). Dynamics of change of mathematics education in Brazil. ZDM.', url: 'https://doi.org/10.1007/s11858-010-0261-x' },
+        { ref: 'DASSIE, B. A.; DE CARVALHO, J. B. P. F. (2010). Euclides Roxo. Bolema.', url: 'https://www.scopus.com/pages/publications/79960215151' },
+        { ref: 'DE CARVALHO, J. B. P. F.; DASSIE, B. A. (2012). Mathematics education in Brazil. ZDM.', url: 'https://doi.org/10.1007/s11858-012-0439-5' },
+        { ref: 'DE CORTE, E.; VERSCHAFFEL, L. (2001). Mathematics Education. Elsevier.', url: 'https://doi.org/10.1016/B0-08-043076-7/02430-X' },
+        { ref: 'DÍAZ-SUÁREZ, V. et al. (2025). Impact of Digital Platforms on Teaching Practices. Applied System Innovation.', url: 'https://doi.org/10.3390/asi8030064' },
+        { ref: 'DÓLERA-ALMAIDA, J.; CARRILLO-GALLEGO, D. (2023). International Exhibition of Teaching Materials (1957). Education Sciences.', url: 'https://doi.org/10.3390/educsci13030265' },
+        { ref: 'DOMITE, M. C. S. (2014). An encounter between Paulo Freire and mathematics education. RIEJS.', url: 'https://www.scopus.com/pages/publications/85121045743' },
+        { ref: 'FERNANDES, F. S.; VALENTE, W. R. (2019). 30 anos da SBEM. Bolema.', url: 'https://doi.org/10.1590/1980-4415V33N63E01' },
+        { ref: 'FIORENTINI, D. (1995). Alguns modos de ver e conceber o ensino da Matemática no Brasil. Zetetiké.', url: 'https://doi.org/10.20396/zet.v3i4.8646877' },
+        { ref: 'FONSECA, N. M. L. et al. (2014). Alda Lodi e o ensino de aritmética (MG, 1930). História da Educação.', url: 'https://doi.org/10.1590/s2236-34592014000100002' },
+        { ref: 'FURINGHETTI, F. (2008). Women on the international stage (ICMI). ZDM.', url: 'https://doi.org/10.1007/s11858-008-0131-y' },
+        { ref: 'FURINGHETTI, F.; MATOS, J. M.; MENGHINI, M. (2013). From mathematics and education, to mathematics education. Springer.', url: 'https://doi.org/10.1007/978-1-4614-4684-2_9' },
+        { ref: 'GIORDANO, C. C.; SOUSA, O. S.; HAETINGER, C. (2023). Ethnomathematics and Brazilian curricular reform. Prometeica.', url: 'https://doi.org/10.34024/prometeica.2023.27.15281' },
+        { ref: 'GODOY, E. V.; BRITIS, K. G.; VIANNA, C. R. (2021). National curricular parameters (PCN). Acta Scientiae.', url: 'https://doi.org/10.17648/acta.scientiae.6465' },
+        { ref: 'INGLIS, M.; FOSTER, C. (2018). Five decades of mathematics education research. JRME.', url: 'https://doi.org/10.5951/jresematheduc.49.4.0462' },
+        { ref: 'JANKVIST, U. T. (2009). The "whys" and "hows" of using history in mathematics education. ESM.', url: 'https://doi.org/10.1007/s10649-008-9174-9' },
+        { ref: 'KARP, A.; SCHUBRING, G. (2014). Handbook on the History of Mathematics Education. Springer.', url: 'https://doi.org/10.1007/978-1-4614-9155-2' },
+        { ref: 'KIERAN, C. (2013). The false dichotomy between conceptual understanding and procedural skills. Springer.', url: 'https://doi.org/10.1007/978-1-4614-6977-3_7' },
+        { ref: 'KNIJNIK, G. (1999). Ethnomathematics and the Brazilian landless people education. ZDM.', url: 'https://doi.org/10.1007/BF02652731' },
+        { ref: 'LINS, J.; DA SILVA, M. M.; COPPE, C. (2025). Continuous professional development: a decolonial strategy. Educação e Pesquisa.', url: 'https://doi.org/10.1590/S1678-4634202551293074por' },
+        { ref: 'LOPEZ-REAL, F. (2004). History of mathematics as a pedagogical tool. Teaching Mathematics and its Applications.', url: 'https://doi.org/10.1093/teamat/23.3.133' },
+        { ref: 'MAGALHÃES GOMES, M. L. (2011). Teaching arithmetics according to new education (MG). RELIME.', url: 'https://www.scopus.com/pages/publications/84055197783' },
+        { ref: 'MAGALHÃES GOMES, M. L.; GARNICA, A. V. M. (2021). History of mathematics education in Brazil. TME.', url: 'https://www.scopus.com/pages/publications/85101508349' },
+        { ref: 'MELILLO, K. M. C. F. A. L.; MAGALHÃES GOMES, M. L. (2021). Maria do Carmo Vila (1970–1995). Bolema.', url: 'https://doi.org/10.1590/1980-4415V35N69A12' },
+        { ref: 'MORALES-LÓPEZ, Y.; PICADO ALFARO, M. (2023). Memorias del VII CIHEM. Zenodo.', url: 'https://doi.org/10.5281/zenodo.11248261' },
+        { ref: 'NOBRE, S. R. (2021). Ubiratan D\'Ambrosio (1932–2021) – In Memoriam. RBHM.', url: 'https://doi.org/10.47976/RBHM2021v20n4101-10' },
+        { ref: 'PARRA, A. et al. (2016). Mathematics Education in Multilingual Contexts for Indigenous Population. Springer.', url: 'https://doi.org/10.1007/978-3-319-14511-2_4' },
+        { ref: 'PENTEADO, M. G.; SKOVSMOSE, O. (2022). Landscapes of Investigation. Open Book Publishers.', url: 'https://doi.org/10.11647/obp.0316' },
+        { ref: 'PINHEIRO, N. A. M.; RIOS, D. F. (2010). Movimento da Matemática Moderna na Bahia. Bolema.', url: 'https://www.scopus.com/pages/publications/79960231281' },
+        { ref: 'PINTO, N. B. (2010). Modern Mathematics in Brazil and Portugal. Bolema.', url: 'https://www.scopus.com/pages/publications/79960214270' },
+        { ref: 'PINTO, N. B.; NOVAES, B. W. D. (2019). NEDEM in Paraná. Acta Scientiae.', url: 'https://doi.org/10.17648/acta.scientiae.v21issEid5234' },
+        { ref: 'PINTO, T. P.; DE MORAIS, M. B. (2024). GHOEM. Bolema.', url: 'https://doi.org/10.1590/1980-4415v38a240069' },
+        { ref: 'RIBEIRO, M. et al. (2018). Mathematics Education in Brazil. Springer.', url: 'https://doi.org/10.1007/978-3-319-93455-6' },
+        { ref: 'RODRIGUÊS, J. M. S.; COSTA, D. A. (2019). Antonio Trajano e álgebra no primário. Acta Scientiae.', url: 'https://doi.org/10.17648/acta.scientiae.5450' },
+        { ref: 'ROSA, M. et al. (2022). Mathematical Modelling Programs in Latin America. Springer.', url: 'https://doi.org/10.1007/978-3-031-04271-3' },
+        { ref: 'ROWLANDS, S.; CARSON, R. (2002). Formal mathematics and ethnomathematics. ESM.', url: 'https://doi.org/10.1023/A:1020532926983' },
+        { ref: 'SARACHO, O. N.; SPODEK, B. (2009). Educating the young mathematician. ECEJ.', url: 'https://doi.org/10.1007/s10643-008-0292-x' },
+        { ref: 'SCHUBRING, G. (2021). Coloniality and decoloniality of knowledge. ZDM.', url: 'https://doi.org/10.1007/s11858-021-01261-2' },
+        { ref: 'SILVA DA SILVA, C. M. (1999). Positivism and mathematics education in Brazil (1870–1930). Historia Mathematica.', url: 'https://doi.org/10.1006/hmat.1999.2251' },
+        { ref: 'SKOVSMOSE, O. (2022). Concerns of Critical Mathematics Education and Ethnomathematics. RCE.', url: 'https://doi.org/10.17227/rce.num86-13713' },
+        { ref: 'SOUTO, R. M. A. (2010). História na Educação Matemática no Brasil. Bolema.', url: 'https://www.scopus.com/pages/publications/79960258114' },
+        { ref: 'STAVROU, S. G.; MILLER, D. (2017). Decolonizing discourses in indigenous mathematics education. CJE.', url: 'https://www.scopus.com/pages/publications/85030540343' },
+        { ref: 'SUNZUMA, G.; MAHARAJ, A. (2019). Teacher-related challenges in ethnomathematics. EJMSTE.', url: 'https://doi.org/10.29333/ejmste/108457' },
+        { ref: 'TOILLIER, J. S. (2025). First years of Lourdes de la Rosa Onuchic in Rio Claro. Bolema.', url: 'https://doi.org/10.1590/1980-4415v39a240148' },
+        { ref: 'VALENTE, W. R. (2010). Trends of history of mathematics education in Brazil. ZDM.', url: 'https://doi.org/10.1007/s11858-010-0239-8' },
+        { ref: 'VALENTE, W. R. (2017). Relações França e Brasil (1880–1960). Bolema.', url: 'https://doi.org/10.1590/1980-4415v31n57a18' },
+        { ref: 'VALENTE, W. R. (2020). The GHEMAT Brasil. HME.', url: 'https://doi.org/10.5944/hme.11.2020.24266' },
+        { ref: 'VALENTE, W. R. (2021). História e cultura em educação matemática: a produção da matemática do ensino. Cadernos Cedes.', url: 'https://doi.org/10.1590/CC245614' },
+        { ref: 'VITHAL, R.; SKOVSMOSE, O. (1997). The end of innocence: A critique of ethnomathematics. ESM.', url: 'https://doi.org/10.1023/a:1002971922833' }
+      ];
+
+      const refsModal = document.getElementById('refsModal');
+      const refsCatalog = document.getElementById('refsCatalog');
+      const refSearch = document.getElementById('refSearch');
+      function renderRefs(q) {
+        const term = (q || '').trim().toLowerCase();
+        const list = fullRefs.filter(r => r.ref.toLowerCase().includes(term) || r.url.toLowerCase().includes(term));
+        refsCatalog.innerHTML = list.map((r, i) => `<div class="ref-row"><div><strong>${i + 1}.</strong> ${r.ref}</div><div><a href="${r.url}" target="_blank" rel="noopener noreferrer">${r.url}</a></div></div>`).join('') || '<p>Nenhuma referência encontrada.</p>';
+      }
+      renderRefs('');
+      refSearch.addEventListener('input', e => renderRefs(e.target.value));
+      document.getElementById('openRefsBtn').addEventListener('click', () => refsModal.classList.add('open'));
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => document.getElementById(btn.getAttribute('data-close')).classList.remove('open'));
+      });
+      document.querySelectorAll('.modal-backdrop').forEach(bd => {
+        bd.addEventListener('click', e => { if (e.target === bd) bd.classList.remove('open'); });
+      });
+
+      goTo(0);
+    })();
+  </script>
+</body>
+</html>
